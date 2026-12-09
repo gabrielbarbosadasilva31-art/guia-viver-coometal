@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e7c66">
+<title>Viver Coometal · Guia e Desapega</title>
+<meta name="description" content="Desapega, guia de serviços e mapa dos vizinhos do Condomínio Viver Coometal.">
+<meta property="og:title" content="Viver Coometal · Guia e Desapega">
+<meta property="og:description" content="Compra, venda e serviços entre vizinhos do condomínio, com mapa.">
+<meta property="og:type" content="website">
+<meta name="claude:search" content="Classificados Desapega com foto, preço e casa no mapa, mais aplicativo de guia de comércios e serviços de um condomínio, no estilo de apps de delivery e de prestadores: categorias em ícones, destaques em carrossel, selo de aberto agora, página de cada vizinho com horário, endereço e botão de WhatsApp, favoritos e selo de vizinho verificado. Quem vende se cadastra por um formulário que chega pelo WhatsApp do organizador e escolhe entre plano grátis e destaque. Visual claro e moderno em verde-esmeralda com detalhes amarelos, feito para celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: app de bairro confiável, limpo e amigável
+   IDEA um app de entrega/prestadores feito só pros vizinhos: categorias redondas, carrossel, ficha de cada vizinho
+   PICTURE a própria tela do app: busca, grade de categorias, destaques deslizando e lista com "aberto agora"
+   COLOUR fundo claro, verde-esmeralda de confiança, amarelo dos destaques, verde WhatsApp
+   TYPE Plus Jakarta Sans 800 + 500
+   LAYOUT celular: tela de app com barra de abas embaixo; laptop: a mesma tela centralizada numa coluna */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f0,#0b1210);--app:light-dark(#f7f9f8,#101917);--card:light-dark(#ffffff,#17221f);--ink:light-dark(#0f1c19,#eaf2ef);--soft:light-dark(#5d6f6a,#97aaa5);--pri:#0e7c66;--pri2:light-dark(#e2f3ee,#15302a);--yel:#ffc83d;--yel2:light-dark(#fff5d9,#2b2410);--wa:#1fa855;--line:light-dark(#e3e9e7,#23302c);--red:#d64545;--sh:light-dark(0 2px 10px #0f1c1914,0 2px 10px #0006)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;min-height:100%;background:var(--app);position:relative;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+@media(min-width:600px){.app{box-shadow:0 0 0 1px var(--line),0 20px 60px #0f1c1922}}
+.note{font-size:12.5px;color:var(--soft)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<style>
+.top{background:var(--pri);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 22px;border-radius:0 0 26px 26px}
+.bar1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.loc{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.loc span{display:block;font-weight:500;font-size:12px;color:#c9ece3}
+.loc .pin{width:34px;height:34px;border-radius:11px;background:#ffffff22;display:grid;place-items:center}
+.loc svg{width:18px;height:18px}
+.ver{display:flex;align-items:center;gap:6px;background:#ffffff22;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}
+.ver svg{width:14px;height:14px}
+.hello{margin:16px 0 12px}
+.hello h1{font-size:25px;font-weight:800}
+.hello p{margin:2px 0 0;color:#c9ece3;font-size:14px}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:0 14px;box-shadow:0 6px 20px #00000026}
+.search svg{width:21px;height:21px;color:#5d6f6a;flex:none}
+.search input{border:0;outline:none;background:none;min-height:52px;width:100%;font-size:16px;color:#0f1c19}
+.search button{border:0;background:none;color:#5d6f6a;font-size:20px;width:32px;height:32px}
+.demo{margin:12px 16px 0;background:var(--yel2);border:1px solid #f0d27a;color:light-dark(#5a4300,#f3d98a);border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:600}
+</style>
+<header class="top">
+  <div class="bar1">
+    <div class="loc"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div>Viver Coometal<span>Guia dos vizinhos · Viamão</span></div></div>
+    <div class="ver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span id="nVer">0 verificados</span></div>
+  </div>
+  <div class="hello"><h1 id="hi">Boa tarde!</h1><p>O que tu precisa hoje? Tem vizinho pra tudo.</p></div>
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Açaí, mecânico, unha, eletricista..." aria-label="Buscar no guia"><button id="clr" type="button" aria-label="Limpar busca" hidden>×</button></label>
+</header>
+
+
+<style>
+.sec{padding:18px 16px 0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sh h2{font-size:18px;font-weight:800}
+.sh button{border:0;background:none;color:var(--pri);font-weight:700;font-size:13.5px;padding:4px 0}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}
+.cat{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:700;text-align:center;line-height:1.2;padding:0}
+.cat i{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;transition:transform .15s}
+.cat i svg{width:28px;height:28px}
+.cat:active i{transform:scale(.94)}
+.cat[aria-pressed=true] i{box-shadow:0 0 0 3px var(--pri)}
+.promo{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 4px;margin:0 -16px;scrollbar-width:none}
+.promo>*{flex:0 0 86%;scroll-snap-align:center;border-radius:20px;padding:18px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:118px}
+.promo h3{font-size:18px;font-weight:800}
+.promo p{margin:4px 0 10px;font-size:13px;opacity:.9}
+.promo .go{border:0;background:#fff;color:#0f1c19;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px}
+.promo svg{width:62px;height:62px;flex:none;opacity:.95}
+</style>
+<main id="home">
+  <section class="sec" id="condoHome"><div id="avHome"></div>
+  <div class="qk"><button data-tab="condo" data-go="cTel"><i>📞</i>Telefones</button><button data-tab="condo" data-go="cLinks"><i>🔗</i>Links úteis</button><button data-tab="condo" data-go="cAv"><i>📋</i>Avisos</button></div></section>
+  <section class="sec" id="adHome"><div class="sh"><h2>Desapega: novidades</h2><button data-tab="desapega">Ver tudo</button></div><div class="carousel" id="adCar"></div></section>
+  <section class="sec" id="catSec"><div class="sh"><h2>Categorias</h2></div><div class="cats" id="cats" role="group" aria-label="Categorias"></div></section>
+  <section class="sec" id="adRes" hidden><div class="sh"><h2>No Desapega</h2><button data-tab="desapega">Ver tudo</button></div><div class="grid" id="adResG"></div></section>
+  <section class="sec" id="promoSec"><div class="promo">
+    <div style="background:linear-gradient(135deg,#0e7c66,#11a383)"><div><h3>Desapegou? Anuncia grátis</h3><p>Tira a foto, põe o preço e pronto.</p><button class="go" data-tab="vender">Vender agora</button></div><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="22" width="44" height="32" rx="6" fill="#ffffff33"/><path d="M8 24l6-12h36l6 12z" fill="#ffc83d"/><path d="M14 12l-2 12M24 12l-1 12M34 12v12M44 12l1 12" stroke="#0e7c66" stroke-width="3"/><rect x="26" y="36" width="12" height="18" rx="2" fill="#fff"/></svg></div>
+    <div style="background:linear-gradient(135deg,#e8a400,#f2c230);color:#2b2000"><div><h3>Presta serviço?</h3><p>Entra no guia e aparece no mapa.</p><button class="go" data-tab="anunciar">Anunciar serviço</button></div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 44.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#fff"/></svg></div>
+  </div></section>
+  <section class="sec" id="destSec"><div class="sh"><h2>Em destaque</h2><span class="note">Anúncios</span></div><div class="carousel" id="dest"></div></section>
+  <section class="sec" id="openSec"><div class="sh"><h2 id="listTitle">Vizinhos no guia</h2><button id="openOnly" aria-pressed="false">Só abertos agora</button></div><div class="list" id="all"></div>
+    <div class="empty" id="empty" hidden><b>Ninguém com isso ainda</b><span>Conhece um vizinho que faz? Indica ele, é grátis.</span><button class="btn pri" data-tab="anunciar" style="margin-top:12px">Indicar ou anunciar</button></div></section>
+  <section class="sec"><div class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Compra segura entre vizinhos</b><p>O selo <b>Vizinho verificado</b> quer dizer que a Administração confirmou que a pessoa mora no condomínio. Combina preço e pagamento direto com o vizinho. O guia não cobra nada de quem compra e não participa das vendas: tudo é combinado direto entre os vizinhos.</p></div></div></section>
+</main>
+
+<style>
+.carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 6px;margin:0 -16px;scrollbar-width:none}
+.hc{flex:0 0 72%;scroll-snap-align:start;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--sh);border:0;text-align:left;padding:0;display:flex;flex-direction:column}
+.cover{height:104px;position:relative;display:grid;place-items:center}
+.cover svg{width:52px;height:52px;color:#fff;opacity:.95}
+.badge{position:absolute;top:10px;left:10px;background:var(--yel);color:#2b2000;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;display:flex;align-items:center;gap:4px}
+.hc .b{padding:12px 14px 14px;display:grid;gap:3px}
+.hc h3{font-size:16px;font-weight:800}
+.st{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.st .o{color:var(--pri)}.st .c{color:var(--soft)}
+:root[data-theme=dark] .st .o{color:#45c9a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .st .o{color:#45c9a8}}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.list{display:grid;gap:10px}
+.li{display:grid;grid-template-columns:52px minmax(0,1fr) 20px;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px;border:0;text-align:left;box-shadow:var(--sh)}
+.ava{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.ava svg{width:26px;height:26px}
+.li h3{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:5px}
+.li h3 svg{width:16px;height:16px;flex:none;color:var(--pri)}
+.li p{margin:1px 0 3px;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .chev{width:20px;height:20px;color:var(--soft)}
+.empty{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;display:grid}
+.empty b{font-size:16px}
+.safe{display:flex;gap:12px;background:var(--pri2);border-radius:18px;padding:14px 16px;margin-bottom:8px}
+.safe>svg{width:28px;height:28px;flex:none;color:var(--pri)}
+.safe p{margin:3px 0 0;font-size:13px;color:var(--soft)}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 18px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--pri);color:#fff}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.gh{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.btn svg{width:20px;height:20px}
+</style>
+
+<style>
+.page{padding:16px}
+.page h1{font-size:24px;font-weight:800;margin-bottom:4px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.plan{position:relative;border:2px solid var(--line);border-radius:18px;padding:14px;background:var(--card);cursor:pointer;display:grid;gap:4px}
+.plan input{position:absolute;opacity:0;pointer-events:none}
+.plan:has(input:checked){border-color:var(--pri);background:var(--pri2)}
+.plan.gold:has(input:checked){border-color:#e0a800;background:var(--yel2)}
+.plan b{font-size:16px;font-weight:800}
+.plan .pr{font-size:20px;font-weight:800}
+.plan ul{margin:4px 0 0;padding-left:16px;font-size:12.5px;color:var(--soft)}
+.plan:has(input:focus-visible){outline:3px solid var(--yel)}
+.form{display:grid;gap:12px;background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.f{display:grid;gap:5px;font-weight:700;font-size:13.5px}
+.f input,.f select,.f textarea{border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:10px 12px;background:var(--app);font-size:16px;width:100%;font-weight:500}
+.f textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+.err{color:var(--red);font-size:13.5px;min-height:1.2em;margin:0}
+.ok{background:var(--pri2);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.steps div{background:var(--card);border-radius:14px;padding:10px;font-size:12.5px;font-weight:700;box-shadow:var(--sh)}
+.steps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pri);color:#fff;font-size:12px;margin-bottom:6px}
+.fav-empty{text-align:center;padding:40px 20px;color:var(--soft)}
+.fav-empty svg{width:48px;height:48px;color:var(--line);margin-bottom:8px}
+</style>
+<style>
+.mchips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;margin:0 -16px;scrollbar-width:none}
+.mchips button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.mchips button i{width:10px;height:10px;border-radius:50%}
+.mchips button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.mapbox{background:light-dark(#eef3f1,#0f1715);border-radius:20px;overflow:auto;box-shadow:var(--sh);border:1px solid var(--line);max-height:72svh;-webkit-overflow-scrolling:touch}
+.mapbox svg{display:block;width:100%;height:auto;transition:width .2s}
+.mapbox:not(.zin) .hnums,.mapbox.small .hnums{display:none}
+.zb{min-height:44px;width:48px;font-size:24px;padding:0}
+.mapbox.small{max-height:none}
+.pin,.apin{cursor:pointer}
+.pin circle.r{transition:r .15s}
+.mtool{display:flex;justify-content:space-between;align-items:center;margin:10px 0 0;gap:10px}
+@keyframes pulse{0%{r:18}100%{r:34;opacity:0}}
+.focus .ring{animation:pulse 1.2s ease-out infinite}
+</style>
+<section id="mapa" class="page" hidden>
+  <h1>Mapa do condomínio</h1>
+  <p class="note" style="margin:0 0 12px">Toca num ícone pra ver quem é e chamar no WhatsApp.</p>
+  <div class="mchips" id="mchips" role="group" aria-label="Filtrar o mapa"></div>
+  <label class="search" style="box-shadow:var(--sh);margin-bottom:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="mFind" type="number" inputmode="numeric" min="1" max="446" placeholder="Achar uma casa pelo número" aria-label="Achar uma casa pelo número"></label><p class="note" id="mFindH" style="margin:-4px 0 8px;font-weight:700;color:var(--pri)"></p><div class="mapbox" id="mapbox"><svg id="map" viewBox="30 40 870 1460" role="img" aria-label="Mapa do condomínio com os vizinhos do guia"></svg></div>
+  <div class="mtool"><span class="note" id="mCount"></span><span style="display:flex;gap:8px"><button class="btn gh zb" id="zOut" type="button" aria-label="Diminuir o mapa">−</button><button class="btn gh zb" id="zIn" type="button" aria-label="Aumentar o mapa">+</button></span></div><p class="note" style="margin:6px 0 0">Toca no + pra ver o número das casas.</p>
+</section>
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ad{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--sh);border:0;padding:0;text-align:left;display:flex;flex-direction:column}
+.carousel .ad{flex:0 0 40%;scroll-snap-align:start}
+.ad .im{aspect-ratio:1;display:grid;place-items:center;background-size:cover;background-position:center;position:relative}
+.ad .im svg{width:42px;height:42px;color:#fff;opacity:.9}
+.ad .bb{padding:9px 11px 11px;display:grid;gap:1px}
+.ad .pr{font-size:17px;font-weight:800}
+.ad .t{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad .m{font-size:11.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gift{position:absolute;top:8px;left:8px;background:#1fa855;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px}
+.mineTag{position:absolute;top:8px;right:8px;background:#0f1c19cc;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px}
+.photo{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border:2px dashed var(--line);border-radius:16px;background:var(--app) center/cover no-repeat;cursor:pointer;font-weight:700;color:var(--soft);text-align:center;padding:12px}
+.photo input{position:absolute;opacity:0;width:1px;height:1px}
+.photo:has(input:focus-visible){outline:3px solid var(--yel)}
+.photo.has span{background:#0f1c19bb;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px}
+.adprice{font-size:26px;font-weight:800;color:var(--pri)}
+:root[data-theme=dark] .adprice{color:#45c9a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .adprice{color:#45c9a8}}
+</style>
+<section id="desapega" class="page" hidden>
+  <h1>Desapega Coometal</h1>
+  <p class="note" style="margin:0 0 12px">Compra e venda entre vizinhos. Combina pelo WhatsApp e retira na casa.</p>
+  <label class="search" style="box-shadow:var(--sh);margin-bottom:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="aq" type="search" enterkeyhint="search" placeholder="Bicicleta, berço, geladeira..." aria-label="Buscar no Desapega"></label>
+  <div class="mchips" id="adChips" role="group" aria-label="Filtrar anúncios"></div>
+  <button class="btn pri" data-tab="vender" style="width:100%;margin-bottom:14px">+ Vender alguma coisa</button>
+  <div class="grid" id="adGrid"></div>
+  <div class="empty" id="adEmpty" hidden><b>Nada por aqui ainda</b><span>Seja o primeiro a anunciar isso no condomínio.</span></div>
+</section>
+<section id="vender" class="page" hidden>
+  <h1>Vender no Desapega</h1>
+  <p class="note" style="margin:0 0 14px">É grátis. O anúncio fica 15 dias no ar e tu pode tirar quando vender.</p>
+  <form class="form" id="vf" novalidate>
+    <label class="photo" id="vPhoto" for="vImg"><input id="vImg" type="file" accept="image/*"><span id="vPh">Toca aqui pra colocar uma foto</span></label>
+    <label class="f" for="vT">O que tu tá vendendo<input id="vT" placeholder="Ex.: Bicicleta aro 26"></label>
+    <div class="two"><label class="f" for="vP">Preço (R$)<input id="vP" inputmode="decimal" placeholder="Ex.: 150"></label><label class="f" for="vC">Categoria<select id="vC"></select></label></div>
+    <div class="chk"><label><input type="checkbox" id="vDoa"><span>É doação (de graça)</span></label></div>
+    <label class="f" for="vD">Detalhes <span class="note" style="font-weight:500">(opcional)</span><textarea id="vD" placeholder="Estado, tamanho, se tem algum defeito..."></textarea></label>
+    <div class="two"><label class="f" for="vR">Número da tua casa<input id="vR" type="number" inputmode="numeric" min="1" max="446" placeholder="Ex.: 306"><small class="note" id="vRh" style="color:var(--pri);font-weight:700"></small></label><label class="f" for="vTel">Teu WhatsApp<input id="vTel" inputmode="tel" placeholder="(51) 9____-____"></label></div>
+    <div class="f">Confere no mapa <span class="note" style="font-weight:500">O ponto vai sozinho pelo número da casa</span><div class="mapbox small"><svg id="vmap" viewBox="30 40 870 1460" role="img" aria-label="Toque para marcar tua casa"></svg></div></div>
+    <p class="note" style="margin:0">Ao publicar, o anúncio, o número da tua casa e o teu WhatsApp ficam visíveis pra quem usa o guia. Tu pode tirar quando quiser tocando em "Já vendi".</p>
+    <p class="err" id="vErr" role="alert"></p>
+    <button class="btn pri" type="submit">Publicar anúncio</button>
+  </form>
+  <div class="safe" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg><div><b>Não sabe postar?</b><p>Manda a foto, o preço e o número da tua casa pra Administração no WhatsApp, que a gente posta pra ti.</p><a class="btn wa" style="margin-top:10px;min-height:42px;font-size:14px" target="_blank" rel="noopener" href="https://wa.me/5551996694625?text=Oi!%20Quero%20anunciar%20no%20Desapega%20Coometal.">Mandar pra Administração</a></div></div>
+</section>
+<style>
+.aviso{width:100%;border:0;text-align:left;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;align-items:center;background:var(--yel2);border:1px solid #f0d27a;border-radius:18px;padding:12px 14px;color:var(--ink)}
+.avi{font-size:24px;grid-row:span 2}.aviso small{display:block;font-size:11.5px;font-weight:700;color:light-dark(#8a6500,#e3c069)}.aviso b{font-size:14.5px;line-height:1.3}
+.avm{grid-column:2;font-size:12.5px;font-weight:800;color:var(--pri)}
+.qk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.qk button{border:0;background:var(--card);box-shadow:var(--sh);border-radius:14px;padding:10px 6px;font-weight:700;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.qk i{font-style:normal;font-size:20px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.crow small{display:block;color:var(--soft);font-size:12.5px}.crow b{font-size:15px}
+.crow .go2{background:var(--pri);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px}
+.avl{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:var(--sh);border-left:5px solid var(--yel)}
+.avl small{color:var(--soft);font-size:12px;font-weight:700}.avl p{margin:4px 0 0;font-size:14px}
+</style>
+<section id="condo" class="page" hidden>
+  <h1>Do condomínio</h1>
+  <p class="note" style="margin:0 0 14px">Avisos, telefones e links da administração.</p>
+  <h2 id="cAv" style="font-size:18px;font-weight:800;margin:4px 0 10px">📋 Avisos</h2>
+  <div class="list" id="avList"></div>
+  <h2 id="cTel" style="font-size:18px;font-weight:800;margin:20px 0 10px">📞 Telefones úteis</h2>
+  <div class="list" id="telList"></div>
+  <h2 id="cLinks" style="font-size:18px;font-weight:800;margin:20px 0 10px">🔗 Links úteis</h2>
+  <div class="list" id="linkList"></div>
+</section>
+<section id="favs" class="page" hidden>
+  <h1>Favoritos</h1><p class="note" style="margin:0 0 14px">Os vizinhos que tu salvou ficam aqui, neste celular.</p>
+  <div class="list" id="favList"></div>
+  <div class="fav-empty" id="favEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><div>Toca no coração dentro de um vizinho pra salvar aqui.</div></div>
+</section>
+<section id="anunciar" class="page" hidden>
+  <h1>Anuncia teu serviço</h1>
+  <p class="note" style="margin:0">Teu negócio aparece no guia e no mapa pra todo o condomínio. Leva 2 minutos.</p>
+  <button class="btn gh" data-tab="vender" style="width:100%;margin-top:12px">Quer vender um objeto? Vai pro Desapega</button>
+  <div class="steps"><div><b>1</b>Preenche o cadastro</div><div><b>2</b>Manda pelo WhatsApp</div><div><b>3</b>Em até 1 dia tu aparece</div></div>
+  <form class="form" id="f" novalidate>
+    <div class="plans" role="radiogroup" aria-label="Plano" style="margin:0">
+      <label class="plan"><input type="radio" name="plan" value="Básico (grátis)" checked><b>Básico</b><span class="pr">Grátis</span><ul><li>Aparece na busca</li><li>Botão do WhatsApp</li><li>Selo de verificado</li></ul></label>
+      <label class="plan gold"><input type="radio" name="plan" value="Destaque (R$ 15/mês)"><b>Destaque</b><span class="pr">R$ 15<small style="font-size:12px">/mês</small></span><ul><li>Topo da tela e da busca</li><li>Cartão grande em amarelo</li><li>1 arte por mês pro status</li></ul></label>
+    </div>
+    <label class="f" for="fName">Nome do negócio ou teu nome<input id="fName" placeholder="Ex.: Doces da Bia"></label>
+    <div class="two"><label class="f" for="fCat">Categoria<select id="fCat"></select></label><label class="f" for="fRua">Rua e casa<input id="fRua" placeholder="Ex.: Rua G, casa 12"></label></div>
+    <label class="f" for="fDesc">O que tu vende ou faz<textarea id="fDesc" placeholder="Ex.: bolo de pote, brigadeiro e encomenda pra festa"></textarea></label>
+    <div class="two"><label class="f" for="fHor">Dias e horário<input id="fHor" placeholder="Ex.: seg a sáb, 14h às 20h"></label><label class="f" for="fTel">WhatsApp<input id="fTel" inputmode="tel" autocomplete="tel" placeholder="(51) 9____-____"></label></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn pri" type="submit">Revisar e enviar</button>
+    <div id="sent" hidden style="display:grid;gap:10px"><p class="ok" style="margin:0">Tudo certo! Toca abaixo pra mandar teu cadastro pra Administração no WhatsApp.</p><a class="btn wa" id="sendLink" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div>
+  </form>
+  <p class="note" style="text-align:center;margin-top:16px">Dúvidas: Administração · <span style="white-space:nowrap">(51) 99669-4625</span></p>
+  <button class="btn gh" data-tab="admin" style="width:100%;margin-top:6px">Área do organizador</button>
+</section>
+<style>
+.mini{border:1.5px solid var(--line);background:var(--app);border-radius:10px;padding:8px 10px;font-weight:700;font-size:13px}
+.mini.del{color:var(--red)}.mini.del.sure{background:var(--red);color:#fff;border-color:var(--red)}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;box-shadow:var(--sh)}
+.arow b{font-size:14.5px}.arow small{display:block;color:var(--soft);font-size:12px}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.days label{position:relative}.days input,.chk input{position:absolute;opacity:0}
+.days span{display:block;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font-weight:700;font-size:13px;background:var(--app)}
+.days input:checked+span{background:var(--pri);border-color:var(--pri);color:#fff}
+.days input:focus-visible+span,.chk input:focus-visible+span{outline:3px solid var(--yel)}
+.chk{display:flex;gap:8px;flex-wrap:wrap}.chk label{position:relative}
+.chk span{display:block;border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:700;font-size:13px;background:var(--app)}
+.chk input:checked+span{background:var(--pri2);border-color:var(--pri);color:var(--pri)}
+</style>
+<section id="admin" class="page" hidden>
+  <h1>Área do organizador</h1>
+  <p class="note" style="margin:0 0 14px">Vizinhos, anúncios, avisos, telefones e links. O que tu muda aqui aparece pra todo mundo.</p>
+  <div class="form" id="lock"><p class="note" id="lockTxt" style="margin:0">Carregando...</p><label class="f" for="pin">Senha<input id="pin" type="password" autocomplete="current-password"></label><label class="f" for="pin2" id="pin2L" hidden>Repete a senha<input id="pin2" type="password" autocomplete="new-password"></label><p class="err" id="pinErr" role="alert"></p><button class="btn pri" id="pinGo" type="button">Entrar</button></div>
+  <div id="adm" hidden style="display:grid;gap:14px">
+    <form class="form" id="af" novalidate>
+      <h2 id="afT" style="font-size:18px;font-weight:800">Novo vizinho</h2>
+      <label class="f" for="aName">Nome<input id="aName" placeholder="Ex.: Doces da Bia"></label>
+      <div class="two"><label class="f" for="aCat">Categoria<select id="aCat"></select></label><label class="f" for="aRua">Número da casa<input id="aRua" type="number" inputmode="numeric" min="1" max="446" placeholder="Ex.: 306"><small class="note" id="aRh" style="color:var(--pri);font-weight:700"></small></label></div>
+      <label class="f" for="aDesc">O que vende ou faz<textarea id="aDesc" placeholder="Ex.: bolo de pote e brigadeiro"></textarea></label>
+      <label class="f" for="aKw">Palavras pra busca <span class="note" style="font-weight:500">(opcional)</span><input id="aKw" placeholder="Ex.: doce bolo festa aniversario"></label>
+      <label class="f" for="aTel">WhatsApp<input id="aTel" inputmode="tel" placeholder="(51) 9____-____"></label>
+      <div class="f">Dias que atende<div class="days" id="aDays"></div></div>
+      <div class="two"><label class="f" for="aO">Abre às (hora)<input id="aO" type="number" min="0" max="23" inputmode="numeric" value="9"></label><label class="f" for="aCl">Fecha às (hora)<input id="aCl" type="number" min="1" max="24" inputmode="numeric" value="18"></label></div>
+      <div class="f">Confere no mapa <span class="note" style="font-weight:500">O ponto vai sozinho pelo número da casa</span><div class="mapbox small"><svg id="amap" viewBox="30 40 870 1460" role="img" aria-label="Toque para marcar a casa"></svg></div></div>
+      <div class="chk"><label><input type="checkbox" id="aV"><span>Vizinho verificado</span></label><label><input type="checkbox" id="aTop"><span>★ Destaque</span></label></div>
+      <p class="err" id="aErr" role="alert"></p>
+      <button class="btn pri" type="submit">Salvar vizinho</button>
+      <button class="btn gh" type="button" id="aCancel" hidden>Cancelar edição</button>
+    </form>
+    <div class="sh" style="margin:0"><h2 style="font-size:18px;font-weight:800">No guia agora (<span id="admCount">0</span>)</h2></div>
+    <div class="list" id="admList"></div>
+    <div class="sh" style="margin:0"><h2 style="font-size:18px;font-weight:800">Anúncios do Desapega (<span id="admAdCount">0</span>)</h2></div>
+    <div class="list" id="admAds"></div>
+    <form class="form" id="avF" novalidate>
+      <h2 style="font-size:18px;font-weight:800">Novo aviso do condomínio</h2>
+      <label class="f" for="avT">Título<input id="avT" placeholder="Ex.: Manutenção da bomba d'água"></label>
+      <label class="f" for="avX">Texto<textarea id="avX" placeholder="Ex.: Quinta, das 9h às 12h, pode faltar água."></textarea></label>
+      <label class="f" for="avA">Quem avisa<input id="avA" placeholder="Ex.: Síndico, Portaria, Administração"></label>
+      <p class="err" id="avErr" role="alert"></p><button class="btn pri" type="submit">Publicar aviso</button>
+    </form>
+    <div class="list" id="admAv"></div>
+    <form class="form" id="ctF" novalidate>
+      <h2 style="font-size:18px;font-weight:800">Novo telefone ou link</h2>
+      <div class="two"><label class="f" for="ctTp">Tipo<select id="ctTp"><option value="tel">Telefone (ligar)</option><option value="whats">WhatsApp</option><option value="link">Link</option></select></label><label class="f" for="ctO">Ordem<input id="ctO" type="number" inputmode="numeric" value="10"></label></div>
+      <label class="f" for="ctT">Nome<input id="ctT" placeholder="Ex.: Portaria, 2ª via do boleto"></label>
+      <label class="f" for="ctS">Detalhe <span class="note" style="font-weight:500">(opcional)</span><input id="ctS" placeholder="Ex.: 24 horas"></label>
+      <label class="f" for="ctV">Número ou endereço do link<input id="ctV" placeholder="Ex.: 51 3333-4444 ou https://..."></label>
+      <p class="err" id="ctErr" role="alert"></p><button class="btn pri" type="submit">Salvar</button>
+    </form>
+    <div class="list" id="admCt"></div>
+    <button class="btn gh" type="button" id="aOut">Sair da área do organizador</button>
+  </div>
+</section>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:30;background:#0008;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.panel{background:var(--app);width:100%;max-width:560px;max-height:94svh;overflow:auto;border-radius:26px 26px 0 0;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.5}}
+@keyframes fade{from{opacity:0}}
+.ph{height:150px;position:relative;display:grid;place-items:center;border-radius:26px 26px 0 0}
+.ph svg.big{width:70px;height:70px;color:#fff}
+.ph .grab{position:absolute;top:8px;left:50%;margin-left:-22px;width:44px;height:5px;border-radius:9px;background:#ffffff88}
+.ic{position:absolute;top:14px;width:42px;height:42px;border-radius:50%;border:0;background:#ffffffe6;color:#0f1c19;display:grid;place-items:center}
+.ic svg{width:20px;height:20px}
+.ic.x{right:14px}.ic.h{right:64px}
+.ic.h[aria-pressed=true]{color:#e0245e}
+.ic.h[aria-pressed=true] svg{fill:#e0245e}
+.pb{padding:16px 18px 22px;display:grid;gap:12px}
+.pb h2{font-size:23px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;display:flex;align-items:center;gap:5px}
+.chip svg{width:13px;height:13px}
+.chip.v{background:var(--pri2);color:var(--pri)}
+:root[data-theme=dark] .chip.v{color:#45c9a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.v{color:#45c9a8}}
+.chip.y{background:var(--yel);color:#2b2000}
+.chip.g{background:var(--card);border:1px solid var(--line)}
+.pb p{margin:0;font-size:15px}
+.info{display:grid;gap:0;background:var(--card);border-radius:16px;box-shadow:var(--sh)}
+.info div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.info div:last-child{border-bottom:0}
+.info svg{width:20px;height:20px;color:var(--pri)}
+.info small{display:block;color:var(--soft);font-size:12px}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#0f1c19;color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;z-index:40}
+</style>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dName"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<style>
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:20}
+.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--soft);min-height:52px;justify-content:center;border-radius:12px}
+.nav button svg{width:24px;height:24px}
+.nav button[aria-current=page]{color:var(--pri)}
+.nav .plus{width:46px;height:30px;border-radius:12px;background:var(--pri);color:#fff;display:grid;place-items:center}
+.nav .plus svg{width:20px;height:20px}
+</style>
+<nav class="nav" aria-label="Menu">
+  <button data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+  <button data-tab="desapega"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Desapega</button>
+  <button data-tab="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button>
+
+  <button data-tab="favs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favoritos</button>
+  <button data-tab="vender"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Vender</button>
+</nav>
+</div>
+
+<script>
+{
+const I={
+ comida:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4M16 7c0-2 2-2 2-4"/>',
+ beleza:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16L19 4M16 16L5 4"/>',
+ casa:'<path d="M14.5 5.5l4 4-9.5 9.5H5v-4z"/><path d="M13 7l4 4"/>',
+ carro:'<path d="M5 16v-5l2-5h10l2 5v5"/><path d="M3 16h18v2H3z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/>',
+ aulas:'<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c3 2 7 2 10 0v-5"/>',
+ vendas:'<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+ tec:'<path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="18.5" r="1.3"/><path d="M2 9.5a14 14 0 0 1 20 0"/>',
+ pet:'<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2-4 2s-4 0-4-2z"/>'
+};
+const CATS=[['comida','Comida','#e8741c','#fdebdc'],['beleza','Beleza','#c2417a','#fae1ec'],['casa','Reparos','#3b6fd1','#e1eafb'],['carro','Carro e moto','#4f5a63','#e6eaed'],['aulas','Aulas','#7b4bc4','#ece4f8'],['vendas','Vendas','#0d8a74','#dcf3ee'],['tec','Internet','#0e7c66','#dff2ec'],['pet','Pet','#b7791f','#f8ecd8']];
+const D=['dom','seg','ter','qua','qui','sex','sáb'];
+const DEF=[
+ {id:1,x:300,y:205,n:'Açaí da Rua C',c:'comida',d:'Açaí no copo e na tigela, com frutas e complementos à vontade. Entrega dentro do condomínio.',r:'Rua C',days:[0,1,2,3,4,5,6],o:14,cl:22,k:'açai acai sorvete doce',top:1,v:1},
+ {id:2,x:330,y:150,n:'Marmitas da Dona Lena',c:'comida',d:'Marmita caseira do dia, tamanho P e G. Encomenda até as 10h.',r:'Rua F',days:[1,2,3,4,5],o:9,cl:14,k:'marmita almoço comida caseira',top:1,v:1},
+ {id:3,x:265,y:366,n:'Internet e sites',c:'tec',d:'Wi-Fi que não pega, roteador, repetidor, câmera e computador. Também faço site, cardápio digital e artes pra quem vende.',r:'Rua G, casa 306',tel:'51996694625',days:[1,2,3,4,5,6],o:18,cl:22,k:'internet wifi wi-fi roteador tecnico computador pc celular site arte cardapio camera',top:1,v:1,real:1},
+ {id:4,x:240,y:434,n:'Açaí Point da Jéssica',c:'comida',d:'Açaí de 300 a 700 ml, creme de cupuaçu e milkshake.',r:'Rua J',days:[5,6,0],o:15,cl:22,k:'açai acai sorvete milkshake',v:1},
+ {id:5,x:260,y:285,n:'Doces da Bia',c:'comida',d:'Bolo de pote, brigadeiro gourmet e encomendas pra festa.',r:'Rua A',days:[1,2,3,4,5,6],o:10,cl:19,k:'doce bolo brigadeiro festa confeitaria',v:1},
+ {id:6,x:330,y:491,n:'Studio Unhas Carol',c:'beleza',d:'Manicure, pedicure, alongamento e esmaltação em gel.',r:'Rua J',days:[2,3,4,5,6],o:9,cl:19,k:'unha manicure pedicure gel',v:1},
+ {id:7,x:180,y:312,n:'Cortes do Pedro',c:'beleza',d:'Corte masculino e barba. Atende em casa ou vai até ti.',r:'Rua E',days:[1,2,3,4,5,6],o:9,cl:19,k:'barbeiro cabelo cabeleireiro corte barba',v:1},
+ {id:8,x:120,y:463,n:'Salão da Rose',c:'beleza',d:'Corte feminino, escova, coloração e progressiva.',r:'Rua B',days:[2,3,4,5,6],o:9,cl:18,k:'cabeleireiro cabelo salão escova progressiva',v:0},
+ {id:9,x:397,y:262,n:'Zé Elétrica e Reparos',c:'casa',d:'Chuveiro, tomada, disjuntor, ventilador de teto e pequenos reparos.',r:'Rua B',days:[1,2,3,4,5,6],o:8,cl:18,k:'eletricista eletrica chuveiro tomada reparo conserto',v:1},
+ {id:10,x:108,y:330,n:'Mecânico do Léo',c:'carro',d:'Troca de óleo, freio, suspensão e revisão. Faz diagnóstico em casa.',r:'Rua K',days:[1,2,3,4,5],o:8,cl:18,k:'mecanico mecanica oficina carro oleo freio moto',v:1},
+ {id:11,x:280,y:586,n:'Lava Car na Garagem',c:'carro',d:'Lavagem completa e higienização interna, na tua garagem.',r:'Rua H',days:[6,0],o:8,cl:17,k:'lavagem lava carro limpeza',v:0},
+ {id:12,x:150,y:377,n:'Reforço com a Prof. Ana',c:'aulas',d:'Reforço do 1º ao 5º ano e ajuda com o tema de casa.',r:'Rua D',days:[1,2,3,4,5],o:13,cl:18,k:'aula reforço professora escola criança tema',v:1},
+ {id:13,x:120,y:547,n:'Bazar da Mari',c:'vendas',d:'Roupas, calçados e brinquedos usados em ótimo estado.',r:'Rua H',days:[1,2,3,4,5,6,0],o:9,cl:20,k:'bazar roupa usado brecho calçado brinquedo desapego',v:0},
+ {id:14,x:220,y:255,n:'Cosméticos da Paty',c:'vendas',d:'Revenda Natura, Boticário e Avon. Entrega na tua casa.',r:'Rua F',days:[1,2,3,4,5,6,0],o:9,cl:21,k:'cosmetico perfume natura boticario avon maquiagem revenda',v:1},
+ {id:15,x:390,y:480,n:'Banho e Tosa da Rô',c:'pet',d:'Banho, tosa e hidratação. Busca e leva o pet em casa.',r:'Rua L',days:[2,3,4,5,6],o:9,cl:17,k:'pet cachorro gato banho tosa petshop',v:1}
+];
+const ADC=[['moveis','Móveis','#8a5a2b','<path d="M4 18v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6"/><path d="M4 14h16M6 18v2M18 18v2M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/>'],['eletro','Eletrônicos','#3b6fd1','<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'],['infantil','Infantil','#e0699a','<circle cx="12" cy="8" r="4"/><path d="M6 21c0-4 3-6 6-6s6 2 6 6"/>'],['roupa','Roupas','#7b4bc4','<path d="M8 4l4 3 4-3 4 4-3 3v9H7v-9L4 8z"/>'],['casa','Casa','#0d8a74','<path d="M3 11l9-7 9 7v9H3z"/>'],['lazer','Esporte e lazer','#e8741c','<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l2 7"/>'],['veic','Veículos','#4f5a63','<path d="M5 16v-5l2-5h10l2 5v5"/><path d="M3 16h18v2H3z"/>'],['doacao','Doação','#1fa855','<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>']];
+const adCat=k=>ADC.find(c=>c[0]===k)||ADC[0];
+const H=36e5,NOW=Date.now();
+const ADEF=[[1,'Ventilador de coluna',70,'eletro','Funcionando perfeito, 3 velocidades. Só não tenho mais espaço.','Rua B',1,384,300],[2,'Bicicleta aro 26',350,'lazer','Bike de 21 marchas, pneus novos. Ótima pra andar no condomínio.','Rua J',3,190,410],[3,'Berço com colchão',200,'infantil','Berço branco de madeira, colchão sem manchas. Desmonta pra levar.','Rua F',5,260,190],[4,'Geladeira Consul 300 L',650,'eletro','Frost free, 6 anos de uso, gelando bem. Retirar na casa.','Rua K',8,330,415],[5,'Sofá 3 lugares',400,'moveis','Sofá cinza retrátil, tecido conservado.','Rua A',20,212,165],[6,'Doação: caixa de livros',0,'doacao','Uns 20 livros de romance e didáticos. É só vir buscar.','Rua D',26,300,325],[7,'Lote de roupa de bebê',60,'roupa','30 peças de 0 a 6 meses, menino. Bem conservadas.','Rua E',30,210,340],[8,'Mesa com 4 cadeiras',320,'moveis','Mesa de madeira maciça, cadeiras estofadas.','Rua C',48,360,190],[9,'Celular Samsung A15',550,'eletro','128 GB, com capinha e carregador. Sem riscos na tela.','Rua H',52,290,475],[10,'Pneu aro 14 usado',80,'veic','Meia vida, bom pra estepe.','Rua L',72,200,515],[11,'Vestido de festa M',90,'roupa','Usado uma vez, cor azul marinho.','Rua G',100,170,584],[12,'Cadeira de escritório',120,'casa','Com rodinhas e regulagem de altura.','Rua J',150,330,623]].map(([id,t,p,c,d,r,h,x,y])=>({id,t,p,c,d,r,x,y,ts:NOW-h*H}));
+let ADS=[],AV=[],CT=[];
+let mine=[],TOK={};try{mine=JSON.parse(localStorage.getItem('gvc-mine')||'[]');TOK=JSON.parse(localStorage.getItem('gvc-tok')||'{}')}catch(e){}
+const saveAds=()=>{try{localStorage.setItem('gvc-mine',JSON.stringify(mine));localStorage.setItem('gvc-tok',JSON.stringify(TOK));return true}catch(e){return false}};
+const liveAds=()=>ADS.filter(a=>Date.now()-a.ts<15*24*H).sort((a,b)=>b.ts-a.ts);
+const money=p=>p?'R$ '+Number(p).toLocaleString('pt-BR',{maximumFractionDigits:2}):'Grátis';
+const ago=ts=>{const m=Math.max(1,Math.round((Date.now()-ts)/6e4));return m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} ${Math.round(m/1440)===1?'dia':'dias'}`};
+let SAMPLE=[];
+const SB_URL='https://baywxuhjfgblsfyoctwc.supabase.co',SB_KEY='sb_publishable_F8eu7MlDfT_ohydpjNbfdg_ICb68C8_';
+const HD=()=>Object.assign({apikey:SB_KEY},SB_KEY.startsWith('eyJ')?{Authorization:'Bearer '+SB_KEY}:{});
+const api=async p=>{const r=await fetch(SB_URL+'/rest/v1/'+p,{headers:HD()});if(!r.ok)throw new Error(await r.text());return r.json()};
+const rpc=async(fn,b)=>{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},HD()),body:JSON.stringify(b||{})});const t=await r.text();if(!r.ok)throw new Error(t);return t?JSON.parse(t):null};
+const upFoto=async blob=>{const nm=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';const r=await fetch(SB_URL+'/storage/v1/object/fotos/'+nm,{method:'POST',headers:Object.assign({'Content-Type':'image/jpeg'},HD()),body:blob});if(!r.ok)throw new Error(await r.text());return SB_URL+'/storage/v1/object/public/fotos/'+nm};
+const mapV=v=>({id:v.id,n:v.nome,c:v.cat,d:v.descricao,r:v.rua||'',k:v.kw||'',tel:v.whatsapp||'',days:v.dias||[],o:v.abre,cl:v.fecha,v:v.verificado?1:0,top:v.destaque?1:0,...xy(v.rua)});
+const safeImg=u=>/^https:\/\/baywxuhjfgblsfyoctwc\.supabase\.co\/storage\/v1\/object\/public\/fotos\/[A-Za-z0-9._-]+\.jpg$/.test(u||'')?u:null;
+const admRpc=async(fn,b)=>{const r=await rpc(fn,b);if(r===null||r===false)throw new Error('senha');return r};
+const mapA=a=>({id:a.id,t:a.titulo,p:+a.preco,c:a.categoria,d:a.detalhes||'',r:a.rua||'',tel:a.whatsapp,img:safeImg(a.foto),...xy(a.rua),ts:Date.parse(a.created_at)});
+let loaded=false;
+async function loadAll(){try{const[v,a,av,ct]=await Promise.all([api('vizinhos?select=*&order=destaque.desc,id.asc'),api('anuncios?select=*'),api('avisos?select=*&order=created_at.desc&limit=30'),api('contatos?select=*&order=ordem.asc,id.asc')]);
+ SAMPLE=v.map(mapV);ADS=a.map(mapA);AV=av;CT=ct;loaded=true;mine=mine.filter(id=>ADS.some(x=>x.id===id));saveAds();
+ setVer();render();renderFavs();renderCondo();if(!$('desapega').hidden)renderAds();if(!$('mapa').hidden)renderMap();if(!$('admin').hidden&&ADM)renderAdm()}catch(e){console.error(e);toast('Sem conexão. Puxa a tela pra atualizar.')}}
+const saveData=()=>{};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const sv=(k,cls='')=>`<svg ${cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const SHIELD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+const WA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const catOf=k=>CATS.find(c=>c[0]===k);
+let favs=[];try{favs=JSON.parse(localStorage.getItem('guia-favs')||'[]')}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('guia-favs',JSON.stringify(favs))}catch(e){}};
+let cat=null,openOnly=false;
+
+const now=new Date();
+{const h=now.getHours();$('hi').textContent=h<12?'Bom dia!':h<18?'Boa tarde!':'Boa noite!'}
+const setVer=()=>{$('nVer').textContent=SAMPLE.filter(x=>x.v).length+' verificados'};setVer();
+function status(x){const d=now.getDay(),h=now.getHours()+now.getMinutes()/60;const open=x.days.includes(d)&&h>=x.o&&h<x.cl;if(open)return{open,t:`Aberto · fecha às ${x.cl}h`};for(let i=0;i<7;i++){const dd=(d+i)%7;if(x.days.includes(dd)&&(i>0||h<x.o))return{open,t:`Fechado · abre ${i===0?'hoje':i===1?'amanhã':D[dd]} às ${x.o}h`}}return{open,t:'Fechado'}}
+const daysTxt=x=>{const s=[...x.days].sort((a,b)=>((a+6)%7)-((b+6)%7));const nm=s.map(i=>D[i]);return (s.length===7?'Todos os dias':nm.length>2&&s.every((v,i)=>i===0||((v+6)%7)-((s[i-1]+6)%7)===1)?nm[0]+' a '+nm[nm.length-1]:nm.join(', '))+`, ${x.o}h às ${x.cl}h`};
+const stHtml=x=>{const s=status(x);return `<span class="st"><span class="${s.open?'o':'c'}"><i class="dot" style="background:${s.open?'#1fa855':'#9aa8a4'}"></i> ${s.t}</span></span>`};
+
+$('cats').innerHTML=CATS.map(c=>`<button class="cat" data-c="${c[0]}" aria-pressed="false"><i style="background:${c[3]};color:${c[2]}">${sv(c[0])}</i>${c[1]}</button>`).join('');
+$('fCat').innerHTML=CATS.map(c=>`<option>${c[1]}</option>`).join('');
+
+function li(x){const c=catOf(x.c);return `<button class="li" data-id="${x.id}"><span class="ava" style="background:${c[2]}">${sv(x.c)}</span><span><h3>${esc(x.n)}${x.v?SHIELD:''}</h3><p>${esc(x.d)}</p>${stHtml(x)}</span>${CHEV}</button>`}
+function hc(x){const c=catOf(x.c);return `<button class="hc" data-id="${x.id}"><span class="cover" style="background:linear-gradient(135deg,${c[2]},${c[2]}cc)">${sv(x.c)}<span class="badge">★ Destaque</span></span><span class="b"><h3>${esc(x.n)}</h3><span class="note">${c[1]} · ${esc(x.r)}</span>${stHtml(x)}</span></button>`}
+function render(){
+  const q=norm($('q').value.trim());$('clr').hidden=!q;
+  const terms=q.split(/\s+/).filter(Boolean).map(t=>t.replace(/(ico|ica|eiro|eira|s)$/,''));
+  const hit=x=>(!cat||x.c===cat)&&(!terms.length||terms.every(t=>norm(x.n+' '+x.d+' '+x.k+' '+catOf(x.c)[1]).includes(t)))&&(!openOnly||status(x).open);
+  const list=SAMPLE.filter(hit).sort((a,b)=>(b.top||0)-(a.top||0)||status(b).open-status(a).open);
+  const filtering=q||cat||openOnly;
+  $('dest').innerHTML=SAMPLE.filter(x=>x.top).map(hc).join('');
+  const ah=terms.length?liveAds().filter(a=>terms.every(t=>norm(a.t+' '+a.d+' '+adCat(a.c)[1]).includes(t))):[];
+  $('adRes').hidden=!ah.length;$('adResG').innerHTML=ah.slice(0,6).map(adCard).join('');
+  $('adHome').hidden=!!(q||cat);$('condoHome').hidden=!!(q||cat);$('adCar').innerHTML=liveAds().slice(0,8).map(adCard).join('')||`<button class="empty" data-tab="vender" style="flex:1;margin:0 16px;width:100%"><b>${loaded?'Ainda não tem anúncios':'Carregando anúncios...'}</b><span>${loaded?'Tem algo parado em casa? Seja o primeiro a anunciar, é grátis.':''}</span></button>`;
+  $('destSec').hidden=!!(q||cat);$('promoSec').hidden=!!(q||cat);
+  $('all').innerHTML=list.map(li).join('');
+  $('listTitle').textContent=q?`Resultados pra "${$('q').value.trim()}"`:cat?catOf(cat)[1]:'Vizinhos no guia';
+  $('empty').hidden=list.length>0||!$('adRes').hidden;
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=cat===b.dataset.c?null:b.dataset.c;document.querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===cat));render();$('openSec').scrollIntoView({behavior:'smooth',block:'start'})});
+$('q').addEventListener('input',()=>{if(!$('home').hidden)render();else{tab('home');render()}});
+$('clr').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
+$('openOnly').addEventListener('click',e=>{openOnly=!openOnly;e.target.setAttribute('aria-pressed',openOnly);e.target.textContent=openOnly?'Mostrar todos':'Só abertos agora';render()});
+
+function openDetail(id){
+  const x=SAMPLE.find(s=>s.id===id);const c=catOf(x.c);const fav=favs.includes(id);
+  const tel=(x.tel||'').replace(/\D/g,'');const href=tel?'https://wa.me/55'+tel+'?text='+encodeURIComponent('Oi! Vi teu anúncio no Guia Viver Coometal.'):'https://wa.me/?text='+encodeURIComponent(`Oi! Vi o ${x.n} no Guia Viver Coometal.`);
+  $('panel').innerHTML=`<div class="ph" style="background:linear-gradient(135deg,${c[2]},${c[2]}bb)"><span class="grab"></span>${sv(x.c,'class="big"')}<button class="ic h" id="favBtn" aria-pressed="${fav}" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="ic x" id="closeD" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="pb"><div><h2 id="dName">${esc(x.n)}</h2><div class="chips" style="margin-top:8px"><span class="chip g">${c[1]}</span>${x.v?`<span class="chip v">${SHIELD}Vizinho verificado</span>`:''}${x.top?'<span class="chip y">★ Destaque</span>':''}</div></div>
+  <p>${esc(x.d)}</p>
+  <div class="info"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>${stHtml(x)}<small>${esc(daysTxt(x))}</small></span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>${esc(x.r)}<small>Dentro do condomínio</small></span></div>${x.v?`<div>${SHIELD.replace('<svg','<svg style="color:var(--pri)"')}<span>Mora no condomínio<small>Confirmado pelo organizador do guia</small></span></div>`:''}</div>
+  ${x.x!=null?`<button class="btn gh" id="seeMap" type="button">Ver a casa no mapa</button>`:''}
+  <div class="acts"><a class="btn wa" href="${href}" target="_blank" rel="noopener">${WA}Chamar no WhatsApp</a><button class="btn gh" id="share" aria-label="Copiar o nome pra indicar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button></div>
+  </div>`;
+  $('sheet').hidden=false;$('closeD').focus();
+  $('closeD').onclick=closeD;
+  if($('seeMap'))$('seeMap').onclick=()=>{closeD();mapFocus=id;mapFind=0;mapCat=null;tab('mapa');zoomTo(2,x.x,x.y)};
+  $('favBtn').onclick=e=>{const b=e.currentTarget;favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];saveFavs();b.setAttribute('aria-pressed',favs.includes(id));toast(favs.includes(id)?'Salvo nos favoritos':'Removido dos favoritos');renderFavs()};
+  $('share').onclick=async()=>{const t=`${x.n} (${c[1]}, ${x.r}) — achei no Guia Viver Coometal`;try{await navigator.clipboard.writeText(t);toast('Copiado! Cola no WhatsApp pra indicar')}catch(_){toast('Não deu pra copiar aqui')}};
+}
+const closeD=()=>{$('sheet').hidden=true};
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeD()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeD()});
+document.addEventListener('click',e=>{const ad=e.target.closest('[data-ad]');if(ad){openAd(+ad.dataset.ad);return}const b=e.target.closest('.li,.hc,.pin');if(b)openDetail(+b.dataset.id)});
+let tt;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true},2000)}
+
+function renderFavs(){const l=SAMPLE.filter(x=>favs.includes(x.id));$('favList').innerHTML=l.map(li).join('');$('favEmpty').hidden=l.length>0}
+function tab(t){
+  const show=t==='buscar'?'home':t;
+  ['home','mapa','favs','anunciar','admin','desapega','vender','condo'].forEach(id=>$(id).hidden=id!==show);
+  document.querySelectorAll('.nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.tab===t));
+  document.querySelectorAll('.nav button[aria-current]').forEach(b=>b.setAttribute('aria-current','page'));
+  document.querySelector('.top').hidden=show!=='home';if(t==='admin'){if(ADM)renderAdm();else prepLock()}if(t==='mapa')renderMap();if(t==='desapega')renderAds();if(t==='vender')drawVmap();
+  if(t==='favs')renderFavs();
+  window.scrollTo({top:0});
+  if(t==='buscar')setTimeout(()=>$('q').focus(),50);
+}
+document.addEventListener('click',e=>{const ex=e.target.closest('[data-ex]');if(ex){e.preventDefault();toast('Exemplo: aqui entra o contato ou link real');return}const b=e.target.closest('[data-tab]');if(b){e.preventDefault();tab(b.dataset.tab);if(b.dataset.go)setTimeout(()=>$(b.dataset.go).scrollIntoView({block:'start'}),60)}});
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();const v=id=>$(id).value.trim();
+  if(!v('fName')){$('err').textContent='Coloca o nome do negócio.';return}
+  if(!v('fDesc')){$('err').textContent='Conta o que tu vende ou faz.';return}
+  if(v('fTel').replace(/\D/g,'').length<10){$('err').textContent='Coloca o WhatsApp com DDD.';return}
+  $('err').textContent='';
+  const plan=document.querySelector('input[name=plan]:checked').value;
+  const msg=`Oi! Quero entrar no Guia Viver Coometal:\n\nNome: ${v('fName')}\nCategoria: ${$('fCat').value}\nO que faço: ${v('fDesc')}\nRua e casa: ${v('fRua')||'-'}\nDias e horário: ${v('fHor')||'-'}\nWhatsApp: ${v('fTel')}\nPlano: ${plan}`;
+  $('sendLink').href='https://wa.me/5551996694625?text='+encodeURIComponent(msg);$('sent').hidden=false;$('sendLink').scrollIntoView({behavior:'smooth',block:'center'});
+});
+const NS='http://www.w3.org/2000/svg';
+const GR=[['Acesso Coometal','r',[[1,412,782],[42,1347,852]]],['Acesso dos Butiás','c',[[43,483,695],[51,520,517]]],['Acesso das Araucárias','r',[[52,372,523],[56,465,523]]],['Acesso das Araucárias','c',[[57,177,478],[60,138,420],[63,95,362],[65,77,311]]],['Acesso das Araucárias','r',[[66,281,447],[72,420,447]]],['Acesso das Araucárias','r',[[73,490,440],[75,535,440]]],['Acesso das Figueiras','r',[[76,235,395],[86,465,390]]],['Acesso das Figueiras','r',[[87,533,378],[88,554,378]]],['Acesso dos Butiás','c',[[89,570,690],[97,605,512],[98,615,488],[103,637,378]]],['Acesso dos Araçás','c',[[104,625,697],[118,687,390]]],['Acesso dos Araçás','c',[[119,705,698],[134,780,368]]],['Acesso das Taquaras','c',[[135,760,710],[150,825,380]]],['Acesso das Figueiras','r',[[151,160,318],[180,820,295]]],['Acesso das Taquaras','c',[[181,845,718],[203,917,232]]],['Acesso das Pitangueiras','c',[[204,902,712],[227,1007,205]]],['Acesso das Pitangueiras','c',[[228,983,735],[254,1098,163]]],['Acesso dos Jerivás','c',[[255,1040,724],[281,1155,152]]],['Acesso dos Jerivás','c',[[282,1120,745],[310,1243,127]]],['Acesso das Aroeiras','c',[[311,1178,756],[340,1300,115]]],['Acesso das Aroeiras','c',[[341,1258,758],[369,1373,140]]],['Acesso das Rochas','c',[[370,1310,768],[394,1405,240]]],['Acesso das Rochas','c',[[395,1390,785],[409,1438,473]]],['Acesso das Rochas','c',[[410,1468,342],[412,1476,300]]],['Acesso das Taquaras','r',[[413,915,162],[418,1018,108],[425,1165,68],[435,1383,22]]],['Acesso das Taquaras','c',[[436,1475,258],[446,1440,47]]]];
+const HS={};
+GR.forEach(([rua,t,pts])=>{for(let i=0;i<pts.length-1;i++){const[a,u1,v1]=pts[i],[b,u2,v2]=pts[i+1];for(let n=a;n<=b;n++){const f=b===a?0:(n-a)/(b-a);HS[n]={x:Math.round(900-(v1+(v2-v1)*f)),y:Math.round(u1+(u2-u1)*f),rua,t}}}});
+function casaNum(r){const s=String(r||'');const m=s.match(/casa\s*(\d{1,3})/i)||s.match(/^\s*(\d{1,3})\b/);return m?+m[1]:0}
+function xy(r){const h=HS[casaNum(r)];return h?{x:h.x,y:h.y}:{x:null,y:null}}
+const casaTxt=id=>{const n=+$(id).value,h=HS[n];return h?`Casa ${n} · ${h.rua}`:''};
+const T=p=>p.map(([u,v])=>[900-v,u]);
+const BOUND=[[60,300],[140,285],[830,275],[905,200],[1100,105],[1300,55],[1420,5],[1500,10],[1500,300],[1460,560],[1420,820],[1360,875],[390,815],[330,760],[260,640],[160,520],[60,420]];
+const ROADS=[['Acesso Coometal',[[345,738],[1385,800]]],['',[[345,738],[255,505],[150,440],[120,345]]],['Araucárias',[[250,490],[555,486]]],['Figueiras',[[120,345],[875,326]]],['Butiás',[[540,738],[588,345]]],['Araçás',[[690,745],[735,336]]],['Taquaras',[[815,752],[880,236]]],['Pitangueiras',[[945,760],[1052,172]]],['Jerivás',[[1082,765],[1200,135]]],['Aroeiras',[[1218,775],[1337,110]]],['Rochas',[[1350,790],[1400,473],[1440,240],[1440,64]]],['Taquaras',[[880,236],[960,190],[1100,130],[1300,85],[1440,64]]]];
+let BASE='';
+{let rc='',nm='';for(const n in HS){const h=HS[n],w=h.t==='c'?19:30,ht=h.t==='c'?30:19;rc+=`<rect x="${h.x-w/2}" y="${h.y-ht/2}" width="${w}" height="${ht}" rx="2"/>`;nm+=`<text x="${h.x}" y="${h.y+3}">${n}</text>`}
+ const pl=(p,c,w)=>`<polyline points="${T(p).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ BASE=`<polygon points="${T(BOUND).join(' ')}" fill="light-dark(#f7faf8,#15201d)" stroke="light-dark(#d6e0dc,#2a3a35)" stroke-width="3"/>`+ROADS.map(([,p])=>pl(p,'light-dark(#d3ddd9,#2c3c37)',20)).join('')+ROADS.map(([,p])=>pl(p,'light-dark(#ffffff,#22302c)',15)).join('')
+ +`<g fill="light-dark(#e3e9e6,#24322e)" stroke="light-dark(#cfd8d4,#31413c)" stroke-width="1">${rc}</g><g class="hnums" font-size="9" font-weight="700" fill="light-dark(#6f827d,#8fa39d)" text-anchor="middle">${nm}</g>`
+ +ROADS.map(([n,p],i)=>n?`<path id="rd${i}" d="M${T(p).map(q=>q.join(' ')).join(' L')}" fill="none"/><text font-size="13" font-weight="800" fill="light-dark(#4d615c,#b5c7c2)" stroke="light-dark(#ffffff,#22302c)" stroke-width="4" paint-order="stroke" dy="4.5"><textPath href="#rd${i}" startOffset="${i===0?'22%':i===2?'50%':'42%'}" text-anchor="middle">${n}</textPath></text>`:'').join('')
+ +`<text x="168" y="318" font-size="13" font-weight="800" fill="#0e7c66" text-anchor="middle">Entrada</text>`}
+SAMPLE.forEach(s=>Object.assign(s,xy(s.r)));ADS.forEach(a=>Object.assign(a,xy(a.r)));
+let ZOOM=1;const ZL=[1,1.8,2.8,4];const PSc=()=>2/Math.pow(ZOOM,.55);let mapFind=0;
+function zoomTo(z,fx,fy){ZOOM=z;$('map').style.width=(100*z)+'%';$('mapbox').classList.toggle('zin',z>=1.8);renderMap();
+ if(fx!=null)setTimeout(()=>{const bx=$('mapbox');bx.scrollLeft=(fx-30)/870*bx.scrollWidth-bx.clientWidth/2;bx.scrollTop=(fy-40)/1460*bx.scrollHeight-bx.clientHeight/2;const r=bx.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)bx.scrollIntoView({block:'center',behavior:'smooth'})},60)}
+const pinSvg=(x,cls)=>{const c=catOf(x.c);return `<g class="${cls}" data-id="${x.id}" transform="translate(${x.x} ${x.y}) scale(${PSc()}) translate(0 -22)">${mapFocus===x.id?`<circle class="ring" r="18" fill="none" stroke="${c[2]}" stroke-width="3"/>`:''}<path d="M-6 10 L0 22 L6 10z" fill="${c[2]}"/><circle class="r" r="16" fill="${c[2]}" stroke="#fff" stroke-width="3"/><svg x="-9" y="-9" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${I[x.c]}</svg>${x.top?'<circle cx="12" cy="-12" r="6" fill="#ffc83d" stroke="#fff" stroke-width="2"/>':''}<title>${esc(x.n)}</title></g>`};
+let mapCat=null,mapFocus=null;
+$('mchips').innerHTML=`<button data-mc="" aria-pressed="true">Todos</button><button data-mc="ads" aria-pressed="false"><i style="background:#ffc83d"></i>Desapega</button>`+CATS.map(c=>`<button data-mc="${c[0]}" aria-pressed="false"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('');
+$('mchips').addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b)return;mapCat=b.dataset.mc||null;mapFocus=null;renderMap()});
+function renderMap(){document.querySelectorAll('#mchips button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.mc||null)===mapCat));
+ const al=(!mapCat||mapCat==='ads')?liveAds().filter(a=>a.x!=null):[];
+ const l=SAMPLE.filter(x=>x.x!=null&&(!mapCat||x.c===mapCat)).sort((a,b)=>(a.id===mapFocus)-(b.id===mapFocus)||a.y-b.y);
+ $('map').innerHTML=BASE+al.map(adPin).join('')+l.map(x=>pinSvg(x,'pin'+(x.id===mapFocus?' focus':''))).join('');
+ $('mCount').textContent=(mapCat==='ads'?'':l.length+(l.length===1?' vizinho':' vizinhos'))+(mapCat==='ads'?'':al.length?' e ':'')+(al.length?al.length+(al.length===1?' anúncio':' anúncios'):'')+' no mapa';
+ if(mapFind&&HS[mapFind]){const h=HS[mapFind];$('map').insertAdjacentHTML('beforeend',`<circle cx="${h.x}" cy="${h.y}" r="26" fill="none" stroke="#ffc83d" stroke-width="7"/><circle cx="${h.x}" cy="${h.y}" r="26" fill="none" stroke="#e0a800" stroke-width="2"/>`)}}
+const zStep=d=>{const i=Math.max(0,Math.min(ZL.length-1,ZL.indexOf(ZOOM)+d));const bx=$('mapbox'),cx=(bx.scrollLeft+bx.clientWidth/2)/bx.scrollWidth*870+30,cy=(bx.scrollTop+bx.clientHeight/2)/bx.scrollHeight*1460+40;zoomTo(ZL[i],cx,cy)};
+$('zIn').onclick=()=>zStep(1);$('zOut').onclick=()=>zStep(-1);
+$('mFind').addEventListener('input',()=>{const n=+$('mFind').value;if(HS[n]){mapFind=n;mapCat=null;zoomTo(2.8,HS[n].x,HS[n].y);$('mFindH').textContent='📍 Casa '+n+' · '+HS[n].rua}else{mapFind=0;$('mFindH').textContent=$('mFind').value?'Número entre 1 e 446':'';renderMap()}});
+const adIcon=a=>{const c=adCat(a.c);return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c[3]}</svg>`};
+const adImg=a=>a.img?`background-image:url('${a.img}')`:`background:linear-gradient(135deg,${adCat(a.c)[2]},${adCat(a.c)[2]}bb)`;
+const adCard=a=>`<button class="ad" data-ad="${a.id}"><span class="im" style="${adImg(a)}">${a.img?'':adIcon(a)}${a.p?'':'<span class="gift">Doação</span>'}${mine.includes(a.id)?'<span class="mineTag">Meu</span>':''}</span><span class="bb"><span class="pr">${money(a.p)}</span><span class="t">${esc(a.t)}</span><span class="m">${esc(a.r||'Condomínio')} · ${ago(a.ts)}</span></span></button>`;
+const adPin=a=>{const lb=a.p?'R$'+Math.round(a.p):'Grátis',w=12+lb.length*7.4;return `<g class="adpin" data-ad="${a.id}" transform="translate(${a.x} ${a.y}) scale(${PSc()*.9}) translate(0 -16)"><path d="M-5 9 L0 16 L5 9z" fill="#c99a12"/><rect x="${-w/2}" y="-13" width="${w}" height="23" rx="8" fill="#ffc83d" stroke="#fff" stroke-width="2.5"/><text y="3" text-anchor="middle" font-size="12" font-weight="800" fill="#2b2000">${lb}</text><title>${esc(a.t)}</title></g>`};
+let adCatF=null;
+$('adChips').innerHTML=`<button data-ac="" aria-pressed="true">Tudo</button>`+ADC.map(c=>`<button data-ac="${c[0]}" aria-pressed="false"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('');
+$('adChips').addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!b)return;adCatF=b.dataset.ac||null;renderAds()});
+$('aq').addEventListener('input',()=>renderAds());
+function renderAds(){document.querySelectorAll('#adChips button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.ac||null)===adCatF));
+ const q=norm($('aq').value.trim()),terms=q.split(/\s+/).filter(Boolean).map(t=>t.replace(/s$/,''));
+ const l=liveAds().filter(a=>(!adCatF||a.c===adCatF)&&terms.every(t=>norm(a.t+' '+a.d+' '+adCat(a.c)[1]).includes(t)));
+ $('adGrid').innerHTML=l.map(adCard).join('');$('adEmpty').hidden=l.length>0}
+function openAd(id){const a=ADS.find(x=>x.id===id);if(!a)return;const c=adCat(a.c),my=mine.includes(id),tel=(a.tel||'').replace(/\D/g,'');
+ const msg=`Oi! Vi teu anúncio "${a.t}" (${money(a.p)}) no Desapega Coometal. Ainda tá disponível?`;
+ const href=tel?'https://wa.me/55'+tel+'?text='+encodeURIComponent(msg):'https://wa.me/?text='+encodeURIComponent(msg);
+ const left=Math.max(0,Math.ceil((a.ts+15*24*H-Date.now())/(24*H)));
+ $('panel').innerHTML=`<div class="ph" style="height:${a.img?280:170}px;${a.img?`background:#0f1c19 url('${a.img}') center/contain no-repeat`:adImg(a)}"><span class="grab"></span>${a.img?'':adIcon(a).replace('<svg','<svg class="big"')}<button class="ic x" id="closeD" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="pb"><div><div class="adprice">${money(a.p)}</div><h2 id="dName" style="margin-top:2px">${esc(a.t)}</h2><div class="chips" style="margin-top:8px"><span class="chip g">${c[1]}</span>${a.p?'':'<span class="chip v">Doação</span>'}</div></div>
+ ${a.d?`<p>${esc(a.d)}</p>`:''}
+ <div class="info"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>${esc(a.r||'Dentro do condomínio')}<small>Retira na casa do vizinho</small></span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Postado ${ago(a.ts)}<small>Sai do ar em ${left} ${left===1?'dia':'dias'}</small></span></div></div>
+ ${a.x!=null?'<button class="btn gh" id="seeMap" type="button">Ver a casa no mapa</button>':''}
+ ${my?'<div class="two"><button class="btn pri" id="sold" type="button">Já vendi</button><button class="btn gh" id="renew" type="button">Renovar 15 dias</button></div>':`<a class="btn wa" href="${href}" target="_blank" rel="noopener">${WA}Chamar no WhatsApp</a>`}
+ 
+ <p class="note" style="margin:0">Dica: combina de ver o produto antes de pagar e não manda dinheiro adiantado.</p></div>`;
+ $('sheet').hidden=false;$('closeD').focus();$('closeD').onclick=closeD;
+ if($('seeMap'))$('seeMap').onclick=()=>{closeD();mapFocus=null;mapFind=casaNum(a.r);mapCat=null;tab('mapa');zoomTo(2,a.x,a.y)};
+ if($('sold'))$('sold').onclick=async()=>{try{await rpc('anuncio_vendido',{aid:id,tk:TOK[id]});mine=mine.filter(x=>x!==id);delete TOK[id];saveAds();closeD();toast('Parabéns pela venda! Anúncio tirado');loadAll()}catch(_){toast('Não deu agora. Tenta de novo.')}};
+ if($('renew'))$('renew').onclick=async()=>{try{await rpc('anuncio_renovar',{aid:id,tk:TOK[id]});closeD();toast('Anúncio renovado por mais 15 dias');loadAll()}catch(_){toast('Não deu agora. Tenta de novo.')}};}
+const refreshAds=()=>{loadAll();render();if(!$('desapega').hidden)renderAds();if(!$('mapa').hidden)renderMap();if(!$('admin').hidden)renderAdm()};
+$('vC').innerHTML=ADC.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
+$('vDoa').addEventListener('change',e=>{$('vP').disabled=e.target.checked;if(e.target.checked){$('vP').value='';$('vC').value='doacao'}});
+let vImg=null,vpos=null;
+$('vImg').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('vPh').textContent='Carregando a foto...';
+ try{const url=URL.createObjectURL(f),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});const sc=Math.min(1,800/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);vImg=cv.toDataURL('image/jpeg',.7);
+ $('vPhoto').style.backgroundImage=`url('${vImg}')`;$('vPhoto').classList.add('has');$('vPh').textContent='Trocar foto'}catch(_){$('vPh').textContent='Não deu pra abrir essa foto. Tenta outra.'}});
+const drawVmap=()=>{$('vmap').innerHTML=BASE+(vpos?`<g transform="translate(${vpos[0]} ${vpos[1]}) scale(2.4) translate(0 -22)"><path d="M-6 10 L0 22 L6 10z" fill="#0e7c66"/><circle r="14" fill="#0e7c66" stroke="#fff" stroke-width="3"/><svg x="-8" y="-8" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round">${I.casa?'<path d="M3 11l9-7 9 7v9H3z"/>':''}</svg></g>`:'<text x="465" y="95" text-anchor="middle" font-size="30" font-weight="800" fill="#0e7c66">Toca na tua casa</text>')};
+$('vmap').addEventListener('click',e=>{const sv=$('vmap'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());let bn=0,bd=1e9;for(const k in HS){const d=(HS[k].x-q.x)**2+(HS[k].y-q.y)**2;if(d<bd){bd=d;bn=k}}$('vR').value=bn;$('vR').dispatchEvent(new Event('input'))});
+let posting=false;
+$('vf').addEventListener('submit',async e=>{e.preventDefault();if(posting)return;const v=id=>$(id).value.trim(),er=t=>{$('vErr').textContent=t};
+ const doa=$('vDoa').checked,p=doa?0:parseFloat(v('vP').replace(/\./g,'').replace(',','.'));
+ if(!v('vT'))return er('Diz o que tu tá vendendo.');if(!HS[+v('vR')])return er('Coloca o número da tua casa (de 1 a 446).');if(!doa&&!(p>0))return er('Coloca o preço, ou marca que é doação.');
+ const tel=v('vTel').replace(/\D/g,'');if(tel.length<10)return er('Coloca teu WhatsApp com DDD pra pessoa te chamar.');
+ const btn=$('vf').querySelector('[type=submit]');posting=true;btn.disabled=true;btn.textContent='Publicando...';er('');
+ try{let foto=null;if(vImg){const blob=await (await fetch(vImg)).blob();foto=await upFoto(blob)}
+  const r=await rpc('criar_anuncio',{d:{titulo:v('vT'),preco:p,categoria:doa?'doacao':$('vC').value,detalhes:v('vD'),rua:casaTxt('vR'),whatsapp:tel,foto,x:vpos?vpos[0]:null,y:vpos?vpos[1]:null}});
+  mine=[r.id,...mine];TOK[r.id]=r.token;saveAds();try{localStorage.setItem('gvc-tel',tel);localStorage.setItem('gvc-rua',v('vR'))}catch(_){}
+  $('vf').reset();$('vP').disabled=false;vImg=null;vpos=null;$('vPhoto').style.backgroundImage='';$('vPhoto').classList.remove('has');$('vPh').textContent='Toca aqui pra colocar uma foto';
+  adCatF=null;$('aq').value='';await loadAll();tab('desapega');toast('Anúncio publicado!')}
+ catch(err){console.error(err);er(/limite/.test(String(err))?'Muitos anúncios em pouco tempo. Espera um pouco e tenta de novo.':'Não deu pra publicar agora. Confere a internet e tenta de novo.')}
+ finally{posting=false;btn.disabled=false;btn.textContent='Publicar anúncio'}});
+let apos=null;
+const drawAmap=()=>{$('amap').innerHTML=BASE+(apos?pinSvg({id:0,x:apos[0],y:apos[1],c:$('aCat').value},'apin'):'')+(apos?'':'<text x="465" y="95" text-anchor="middle" font-size="30" font-weight="800" fill="#0e7c66">Toca na casa</text>')};
+$('amap').addEventListener('click',e=>{const sv=$('amap'),pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse());let bn=0,bd=1e9;for(const k in HS){const d=(HS[k].x-q.x)**2+(HS[k].y-q.y)**2;if(d<bd){bd=d;bn=k}}$('aRua').value=bn;$('aRua').dispatchEvent(new Event('input'))});
+$('aCat').addEventListener('change',drawAmap);
+const casaHint=(inp,hint,set)=>{$(inp).addEventListener('input',()=>{const n=+$(inp).value,h=HS[n];$(hint).textContent=h?'📍 '+h.rua:($(inp).value?'Número entre 1 e 446':'');set(h?[h.x,h.y]:null)})};
+casaHint('vR','vRh',p=>{vpos=p;drawVmap()});casaHint('aRua','aRh',p=>{apos=p;drawAmap()});
+let editId=null;const DORD=[1,2,3,4,5,6,0];
+$('aCat').innerHTML=CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
+$('aDays').innerHTML=DORD.map(d=>`<label><input type="checkbox" value="${d}" ${d?'checked':''}><span>${D[d]}</span></label>`).join('');
+const refreshAll=()=>{setVer();render();renderFavs();if(!$('mapa').hidden)renderMap()};drawAmap();
+let ADM=null;
+const rows=(l,f)=>l.map(f).join('');
+function renderAdm(){const la=liveAds();$('admAdCount').textContent=la.length;
+ $('admAds').innerHTML=rows(la,a=>`<div class="arow"><span><b>${esc(a.t)}</b><small>${money(a.p)} · ${esc(a.r||'-')} · ${ago(a.ts)}</small></span><button class="mini" type="button" data-ad="${a.id}">Ver</button><button class="mini del" type="button" data-rm="ads:${a.id}">Tirar</button></div>`);
+ $('admCount').textContent=SAMPLE.length;
+ $('admList').innerHTML=rows(SAMPLE,x=>`<div class="arow"><span><b>${esc(x.n)}</b><small>${catOf(x.c)[1]} · ${esc(x.r||'-')}${x.v?' · verificado':''}${x.top?' · destaque':''}</small></span><button class="mini" type="button" data-ed="${x.id}">Editar</button><button class="mini del" type="button" data-rm="vizinhos:${x.id}">Tirar</button></div>`);
+ $('admAv').innerHTML=rows(AV,x=>`<div class="arow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(x.titulo)}</b><small>${esc(x.autor||'')} · ${ago(Date.parse(x.created_at))}</small></span><button class="mini del" type="button" data-rm="avisos:${x.id}">Tirar</button></div>`);
+ $('admCt').innerHTML=rows(CT,x=>`<div class="arow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(x.titulo)}</b><small>${esc(x.valor)}</small></span><button class="mini del" type="button" data-rm="contatos:${x.id}">Tirar</button></div>`)}
+let hasPw=true;
+async function prepLock(){$('pinErr').textContent='';try{hasPw=await rpc('admin_tem_senha')}catch(_){$('lockTxt').textContent='Sem conexão.';return}
+ $('lockTxt').textContent=hasPw?'Entra com a senha do organizador.':'Primeiro acesso: cria a senha do organizador (mínimo 6 letras ou números). Guarda bem, ela não aparece em lugar nenhum.';
+ $('pin2L').hidden=hasPw;$('pinGo').textContent=hasPw?'Entrar':'Criar senha e entrar'}
+async function unlock(){const p=$('pin').value;if(!p)return;$('pinErr').textContent='';
+ try{if(!hasPw){if(p.length<6)return $('pinErr').textContent='A senha precisa ter pelo menos 6 caracteres.';if(p!==$('pin2').value)return $('pinErr').textContent='As duas senhas não são iguais.';await rpc('admin_criar_senha',{nova:p})}
+  if(await rpc('admin_entrar',{senha:p})){ADM=p;$('pin').value='';$('pin2').value='';$('lock').hidden=true;$('adm').hidden=false;renderAdm()}else $('pinErr').textContent='Senha errada. Depois de 8 tentativas erradas, o acesso fica bloqueado por 15 minutos.'}
+ catch(_){$('pinErr').textContent='Não deu pra entrar agora. Tenta de novo.'}}
+$('pinGo').onclick=unlock;$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+$('aOut').onclick=()=>{ADM=null;$('adm').hidden=true;$('lock').hidden=false;prepLock()};
+function clearForm(){editId=null;apos=null;setTimeout(drawAmap);$('af').reset();$('aO').value=9;$('aCl').value=18;$('aDays').querySelectorAll('input').forEach(i=>i.checked=i.value!=='0');$('afT').textContent='Novo vizinho';$('aCancel').hidden=true;$('aErr').textContent=''}
+$('aCancel').onclick=clearForm;
+const sure=b=>{if(b.classList.contains('sure'))return true;const t=b.textContent;b.classList.add('sure');b.textContent='Certeza?';setTimeout(()=>{b.classList.remove('sure');b.textContent=t},3000);return false};
+$('adm').addEventListener('click',async e=>{const rm=e.target.closest('[data-rm]'),ed=e.target.closest('[data-ed]');
+ if(ed){const x=SAMPLE.find(s=>s.id==ed.dataset.ed);editId=x.id;$('aName').value=x.n;$('aCat').value=x.c;$('aRua').value=casaNum(x.r)||'';$('aRh').textContent=x.r||'';$('aDesc').value=x.d;$('aKw').value=x.k||'';$('aTel').value=x.tel||'';$('aO').value=x.o;$('aCl').value=x.cl;$('aDays').querySelectorAll('input').forEach(i=>i.checked=x.days.includes(+i.value));apos=x.x!=null?[x.x,x.y]:null;drawAmap();$('aV').checked=!!x.v;$('aTop').checked=!!x.top;$('afT').textContent='Editando: '+x.n;$('aCancel').hidden=false;$('af').scrollIntoView({behavior:'smooth'});return}
+ if(rm){e.stopPropagation();if(!sure(rm))return;const[t,id]=rm.dataset.rm.split(':');try{await admRpc('admin_apagar',{senha:ADM,tabela:t,aid:+id});toast('Tirado');await loadAll();renderAdm()}catch(_){toast('Não deu. Tenta de novo.')}}});
+$('af').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();
+ const days=[...$('aDays').querySelectorAll('input:checked')].map(i=>+i.value);const o=+v('aO'),cl=+v('aCl');
+ const er=t=>{$('aErr').textContent=t};
+ if(!v('aName'))return er('Coloca o nome.');if(!v('aDesc'))return er('Conta o que a pessoa vende ou faz.');
+ if(!days.length)return er('Marca pelo menos um dia.');if(!(o>=0&&cl>o&&cl<=24))return er('Confere o horário: fecha tem que ser depois de abre.');
+ const tel=v('aTel').replace(/\D/g,'');if(tel&&tel.length<10)return er('WhatsApp com DDD, ex.: 51 99999-9999.');
+ try{await admRpc('admin_salvar',{senha:ADM,tabela:'vizinhos',d:{id:editId,nome:v('aName'),cat:$('aCat').value,descricao:v('aDesc'),rua:casaTxt('aRua'),kw:v('aKw'),whatsapp:tel,dias:days,abre:o,fecha:cl,verificado:$('aV').checked,destaque:$('aTop').checked,x:apos?apos[0]:null,y:apos?apos[1]:null}});
+  toast(editId?'Vizinho atualizado':'Vizinho adicionado ao guia');clearForm();await loadAll();renderAdm()}catch(_){er('Não deu pra salvar. Tenta de novo.')}});
+$('avF').addEventListener('submit',async e=>{e.preventDefault();const t=$('avT').value.trim();if(!t)return $('avErr').textContent='Coloca o título do aviso.';
+ try{await admRpc('admin_salvar',{senha:ADM,tabela:'avisos',d:{titulo:t,texto:$('avX').value.trim(),autor:$('avA').value.trim()}});$('avF').reset();$('avErr').textContent='';toast('Aviso publicado');await loadAll();renderAdm()}catch(_){$('avErr').textContent='Não deu pra publicar. Tenta de novo.'}});
+$('ctF').addEventListener('submit',async e=>{e.preventDefault();const t=$('ctT').value.trim(),val=$('ctV').value.trim(),tp=$('ctTp').value,er=x=>{$('ctErr').textContent=x};
+ if(!t||!val)return er('Coloca o nome e o número ou link.');if(tp==='link'&&!/^https?:\/\//.test(val))return er('O link tem que começar com https://');
+ try{await admRpc('admin_salvar',{senha:ADM,tabela:'contatos',d:{tipo:tp,titulo:t,sub:$('ctS').value.trim(),valor:val,ordem:+$('ctO').value||0}});$('ctF').reset();$('ctO').value=10;er('');toast('Salvo');await loadAll();renderAdm()}catch(_){er('Não deu pra salvar. Tenta de novo.')}});
+const ctHref=c=>{const d=c.valor.replace(/\D/g,'');return c.tipo==='link'?(/^https:\/\//.test(c.valor)?c.valor:'#'):c.tipo==='whats'?'https://wa.me/'+(d.length<=11?'55'+d:d):'tel:'+d};
+const ctRow=c=>`<a class="crow" href="${esc(ctHref(c))}" ${c.tipo==='tel'?'':'target="_blank" rel="noopener"'}><span><b>${esc(c.titulo)}</b><small>${esc(c.sub||'')}</small></span><span class="go2">${c.tipo==='tel'?(c.valor.length<=4?esc(c.valor):'Ligar'):c.tipo==='whats'?'WhatsApp':'Abrir'}</span></a>`;
+function renderCondo(){const tels=CT.filter(c=>c.tipo!=='link'),links=CT.filter(c=>c.tipo==='link');
+ $('avList').innerHTML=AV.length?rows(AV,a=>`<div class="avl"><small>${ago(Date.parse(a.created_at))}${a.autor?' · '+esc(a.autor):''}</small><b style="display:block">${esc(a.titulo)}</b>${a.texto?`<p>${esc(a.texto)}</p>`:''}</div>`):'<p class="note">Nenhum aviso no momento.</p>';
+ $('telList').innerHTML=tels.length?rows(tels,ctRow):'<p class="note">Nenhum telefone cadastrado ainda.</p>';
+ $('linkList').innerHTML=links.length?rows(links,ctRow):'<p class="note">Nenhum link cadastrado ainda.</p>';
+ const a=AV[0];$('avHome').innerHTML=a?`<button class="aviso" data-tab="condo" style="margin-bottom:10px"><span class="avi">📢</span><span><small>Aviso do condomínio · ${ago(Date.parse(a.created_at))}</small><b>${esc(a.titulo)}</b></span><span class="avm">Ver avisos</span></button>`:''}
+try{const t=localStorage.getItem('gvc-tel'),r=localStorage.getItem('gvc-rua');if(t)$('vTel').value=t;if(r){$('vR').value=casaNum(r)||'';$('vR').dispatchEvent(new Event('input'))}}catch(_){}
+render();renderCondo();loadAll();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&loaded)loadAll()});
+}
+</script>
+</body>
+</html>

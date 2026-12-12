@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e7c66">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/icon-180.png?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coometal">
 <title>Viver Coometal · Guia e Desapega</title>
 <meta name="description" content="Desapega, guia de serviços e mapa dos vizinhos do Condomínio Viver Coometal.">
 <meta property="og:title" content="Viver Coometal · Guia e Desapega">
@@ -62,7 +68,7 @@ button{cursor:pointer}
     <div class="loc"><div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div>Viver Coometal<span>Guia dos vizinhos · Viamão</span></div></div>
     <div class="ver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span id="nVer">0 verificados</span></div>
   </div>
-  <div class="hello"><h1 id="hi">Boa tarde!</h1><p>O que tu precisa hoje? Tem vizinho pra tudo.</p></div>
+  <div class="hello"><h1 id="hi">Boa tarde!</h1><p>O que tu precisa hoje? Tem vizinho pra tudo.</p><button type="button" class="howBtn" id="howBtn">ℹ️ Como funciona o guia?</button> <button type="button" class="howBtn" id="bigBtn">🔠 Letra grande</button></div>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Açaí, mecânico, unha, eletricista..." aria-label="Buscar no guia"><button id="clr" type="button" aria-label="Limpar busca" hidden>×</button></label>
 </header>
 
@@ -86,6 +92,7 @@ button{cursor:pointer}
 .promo svg{width:62px;height:62px;flex:none;opacity:.95}
 </style>
 <main id="home">
+  <section class="sec" id="instSec" hidden><div class="inst"><img src="/icon-192.png" alt="" width="44" height="44"><div><b>Coloca o guia na tela do celular</b><small>Abre com um toque, igual a um aplicativo.</small></div><button type="button" class="instGo" id="instBtn">Instalar</button><button type="button" class="instX" id="instX" aria-label="Fechar aviso">×</button></div></section>
   <section class="sec" id="condoHome"><div id="avHome"></div>
   <div class="qk"><button data-tab="condo" data-go="cTel"><i>📞</i>Telefones</button><button data-tab="condo" data-go="cLinks"><i>🔗</i>Links úteis</button><button data-tab="condo" data-go="cAv"><i>📋</i>Avisos</button></div></section>
   <section class="sec" id="adHome"><div class="sh"><h2>Desapega: novidades</h2><button data-tab="desapega">Ver tudo</button></div><div class="carousel" id="adCar"></div></section>
@@ -99,6 +106,7 @@ button{cursor:pointer}
   <section class="sec" id="openSec"><div class="sh"><h2 id="listTitle">Vizinhos no guia</h2><button id="openOnly" aria-pressed="false">Só abertos agora</button></div><div class="list" id="all"></div>
     <div class="empty" id="empty" hidden><b>Ninguém com isso ainda</b><span>Conhece um vizinho que faz? Indica ele, é grátis.</span><button class="btn pri" data-tab="anunciar" style="margin-top:12px">Indicar ou anunciar</button></div></section>
   <section class="sec"><div class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Compra segura entre vizinhos</b><p>O selo <b>Vizinho verificado</b> quer dizer que a Administração confirmou que a pessoa mora no condomínio. Combina preço e pagamento direto com o vizinho. O guia não cobra nada de quem compra e não participa das vendas: tudo é combinado direto entre os vizinhos.</p></div></div></section>
+  <section class="sec"><div class="help"><span class="hi">💬</span><div><b>Precisa de ajuda?</b><p>Algo não funcionou, ficou com dúvida ou viu algo estranho? Fala com a Administração.</p></div><a class="btn wa" data-sup="1" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12z"/></svg>Falar com a Administração</a></div></section>
 </main>
 
 <style>
@@ -178,7 +186,7 @@ button{cursor:pointer}
 </style>
 <section id="mapa" class="page" hidden>
   <h1>Mapa do condomínio</h1>
-  <p class="note" style="margin:0 0 12px">Toca num ícone pra ver quem é e chamar no WhatsApp.</p>
+  <p class="note" style="margin:0 0 12px">Toca num ícone pra ver quem é e chamar no WhatsApp. A portaria e o salão de festas também estão no mapa.</p>
   <div class="mchips" id="mchips" role="group" aria-label="Filtrar o mapa"></div>
   <label class="search" style="box-shadow:var(--sh);margin-bottom:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="mFind" type="number" inputmode="numeric" min="1" max="446" placeholder="Achar uma casa pelo número" aria-label="Achar uma casa pelo número"></label><p class="note" id="mFindH" style="margin:-4px 0 8px;font-weight:700;color:var(--pri)"></p><div class="mapbox" id="mapbox"><svg id="map" viewBox="30 40 870 1460" role="img" aria-label="Mapa do condomínio com os vizinhos do guia"></svg></div>
   <div class="mtool"><span class="note" id="mCount"></span><span style="display:flex;gap:8px"><button class="btn gh zb" id="zOut" type="button" aria-label="Diminuir o mapa">−</button><button class="btn gh zb" id="zIn" type="button" aria-label="Aumentar o mapa">+</button></span></div><p class="note" style="margin:6px 0 0">Toca no + pra ver o número das casas.</p>
@@ -227,7 +235,7 @@ button{cursor:pointer}
     <p class="err" id="vErr" role="alert"></p>
     <button class="btn pri" type="submit">Publicar anúncio</button>
   </form>
-  <div class="safe" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg><div><b>Não sabe postar?</b><p>Manda a foto, o preço e o número da tua casa pra Administração no WhatsApp, que a gente posta pra ti.</p><a class="btn wa" style="margin-top:10px;min-height:42px;font-size:14px" target="_blank" rel="noopener" href="https://wa.me/5551996694625?text=Oi!%20Quero%20anunciar%20no%20Desapega%20Coometal.">Mandar pra Administração</a></div></div>
+  <div class="safe" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/></svg><div><b>Não sabe postar?</b><p>Manda a foto, o preço e o número da tua casa pra Administração no WhatsApp, que a gente posta pra ti.</p><a class="btn wa" style="margin-top:10px;min-height:42px;font-size:14px" target="_blank" rel="noopener" href="https://wa.me/5551900000000?text=Oi!%20Quero%20anunciar%20no%20Desapega%20Coometal.">Mandar pra Administração</a></div></div>
 </section>
 <style>
 .aviso{width:100%;border:0;text-align:left;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;align-items:center;background:var(--yel2);border:1px solid #f0d27a;border-radius:18px;padding:12px 14px;color:var(--ink)}
@@ -251,7 +259,38 @@ button{cursor:pointer}
   <div class="list" id="telList"></div>
   <h2 id="cLinks" style="font-size:18px;font-weight:800;margin:20px 0 10px">🔗 Links úteis</h2>
   <div class="list" id="linkList"></div>
+  <button type="button" class="btn gh" id="instBtn2" style="width:100%;margin-top:18px" hidden>📲 Colocar o guia na tela do celular</button>
+  <div style="margin-top:18px"><div class="help"><span class="hi">💬</span><div><b>Precisa de ajuda?</b><p>Algo não funcionou, ficou com dúvida ou viu algo estranho? Fala com a Administração.</p></div><a class="btn wa" data-sup="1" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12z"/></svg>Falar com a Administração</a></div></div>
 </section>
+<style>
+.inst{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:10px 8px 10px 12px;box-shadow:var(--sh);border:1.5px solid var(--pri2)}
+.inst img{border-radius:12px;display:block}
+.inst b{display:block;font-size:14.5px;line-height:1.25}.inst small{display:block;font-size:12.5px;color:var(--soft)}
+.instGo{border:0;background:var(--pri);color:#fff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13.5px}
+.instX{border:0;background:none;color:var(--soft);font-size:22px;width:32px;height:40px}
+.isteps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:i}
+.isteps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:12px;box-shadow:var(--sh);font-size:15px;counter-increment:i}
+.isteps li::before{content:counter(i);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800}
+.ikey{display:inline-flex;align-items:center;gap:4px;background:var(--pri2);border-radius:8px;padding:1px 7px;font-weight:800;white-space:nowrap}
+</style>
+<style>
+.howBtn{border:0;background:#ffffff22;color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12.5px;margin-top:8px}
+.intro{min-height:min(560px,80svh);display:flex!important;flex-direction:column;gap:14px;padding-top:24px!important}
+.intro .ibody{flex:1;display:grid;gap:12px;align-content:start}
+.intro h2{font-size:22px}.intro p{font-size:15px;margin:0;color:var(--soft)}
+.ihero{display:grid;place-items:center;gap:10px;text-align:center;padding:10px 0}
+.ihero img{width:88px;height:88px;border-radius:24px;box-shadow:var(--sh)}
+.ifeat{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.ifeat i{font-style:normal;font-size:24px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--pri2)}
+.ifeat b{display:block;font-size:15px}.ifeat small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.idots{display:flex;justify-content:center;gap:6px}.idots span{width:8px;height:8px;border-radius:99px;background:var(--line)}.idots span.on{width:22px;background:var(--pri)}
+.iacts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}.iacts .btn:only-child{grid-column:1/-1}
+.iskip{border:0;background:none;color:var(--soft);font-weight:700;font-size:14px;align-self:center}
+.itabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--app);border:1.5px solid var(--line);border-radius:14px;padding:4px}
+.itabs button{border:0;background:none;border-radius:10px;padding:9px;font-weight:800;font-size:14px;color:var(--soft)}
+.itabs button[aria-pressed=true]{background:var(--pri);color:#fff}
+.inote{background:var(--yel2);border:1px solid #f0d27a;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600}
+</style>
 <section id="favs" class="page" hidden>
   <h1>Favoritos</h1><p class="note" style="margin:0 0 14px">Os vizinhos que tu salvou ficam aqui, neste celular.</p>
   <div class="list" id="favList"></div>
@@ -264,18 +303,24 @@ button{cursor:pointer}
   <div class="steps"><div><b>1</b>Preenche o cadastro</div><div><b>2</b>Manda pelo WhatsApp</div><div><b>3</b>Em até 1 dia tu aparece</div></div>
   <form class="form" id="f" novalidate>
     <div class="plans" role="radiogroup" aria-label="Plano" style="margin:0">
-      <label class="plan"><input type="radio" name="plan" value="Básico (grátis)" checked><b>Básico</b><span class="pr">Grátis</span><ul><li>Aparece na busca</li><li>Botão do WhatsApp</li><li>Selo de verificado</li></ul></label>
-      <label class="plan gold"><input type="radio" name="plan" value="Destaque (R$ 15/mês)"><b>Destaque</b><span class="pr">R$ 15<small style="font-size:12px">/mês</small></span><ul><li>Topo da tela e da busca</li><li>Cartão grande em amarelo</li><li>1 arte por mês pro status</li></ul></label>
+      <label class="plan"><input type="radio" name="plan" value="Básico (grátis)" checked><b>Básico</b><span class="pr">Grátis</span><ul><li>Aparece na busca</li><li>Até 3 fotos</li><li>Botão do WhatsApp</li><li>Selo de verificado</li></ul></label>
+      <label class="plan gold"><input type="radio" name="plan" value="Destaque (R$ 15/mês)"><b>Destaque</b><span class="pr">R$ 15<small style="font-size:12px">/mês</small></span><ul><li>Topo da tela e da busca</li><li>Até 8 fotos</li><li>Cartão grande em amarelo</li><li>1 arte por mês pro status</li></ul></label>
     </div>
+    <label class="addon" for="fCatDig"><input type="checkbox" id="fCatDig"><span><span class="hd"><b>📒 Catálogo digital <span style="font-weight:600;font-size:13px">(opcional)</span></b><span class="pr" id="catPr"></span></span>
+      <span style="display:block;margin-top:4px;font-size:14px">Uma página só do teu negócio, pra mostrar tudo o que tu vende e receber pedidos.</span>
+      <ul><li>Fotos, preços e descrição de cada produto ou serviço</li><li>Cliente monta o pedido e manda direto no teu WhatsApp</li><li>Link próprio e QR Code pra divulgar nos grupos</li><li>Sem mensalidade: o catálogo fica no ar e é teu</li></ul>
+      <small class="note">Valor único, pago no Pix <b>só depois</b> que tu aprovar a prévia. Serve pra mercadinho, lanche, doces, salão, roupas…</small></span></label>
     <label class="f" for="fName">Nome do negócio ou teu nome<input id="fName" placeholder="Ex.: Doces da Bia"></label>
-    <div class="two"><label class="f" for="fCat">Categoria<select id="fCat"></select></label><label class="f" for="fRua">Rua e casa<input id="fRua" placeholder="Ex.: Rua G, casa 12"></label></div>
+    <div class="two"><label class="f" for="fCat">Categoria<select id="fCat"></select></label><label class="f" for="fRua">Rua e casa<input id="fRua" placeholder="Ex.: casa 45"></label></div>
     <label class="f" for="fDesc">O que tu vende ou faz<textarea id="fDesc" placeholder="Ex.: bolo de pote, brigadeiro e encomenda pra festa"></textarea></label>
     <div class="two"><label class="f" for="fHor">Dias e horário<input id="fHor" placeholder="Ex.: seg a sáb, 14h às 20h"></label><label class="f" for="fTel">WhatsApp<input id="fTel" inputmode="tel" autocomplete="tel" placeholder="(51) 9____-____"></label></div>
+    <p class="note" style="margin:0;background:light-dark(#fff6dc,#2e2812);border-radius:12px;padding:10px 12px">📷 <b>Fotos:</b> no Básico até 3, no Destaque até 8. Depois de enviar o cadastro, manda as fotos na mesma conversa do WhatsApp que a Administração coloca no teu perfil.</p>
     <p class="err" id="err" role="alert"></p>
     <button class="btn pri" type="submit">Revisar e enviar</button>
-    <div id="sent" hidden style="display:grid;gap:10px"><p class="ok" style="margin:0">Tudo certo! Toca abaixo pra mandar teu cadastro pra Administração no WhatsApp.</p><a class="btn wa" id="sendLink" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div>
+    <div id="sent" hidden style="display:grid;gap:10px"><p class="ok" style="margin:0">Tudo certo! Toca abaixo pra mandar teu cadastro pra Administração no WhatsApp. Depois, manda as fotos na mesma conversa.</p><p class="note" id="sentCat" hidden style="margin:0">📒 Pediste o catálogo digital: a Administração vai te chamar pra pegar as fotos e os preços e te mandar uma prévia antes de cobrar.</p><a class="btn wa" id="sendLink" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div>
   </form>
-  <p class="note" style="text-align:center;margin-top:16px">Dúvidas: Administração · <span style="white-space:nowrap">(51) 99669-4625</span></p>
+  <a class="btn gh" data-sup="1" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:16px">💬 Dúvidas? Fala com a Administração</a>
+  <button class="btn gh" id="myCatBtn" type="button" hidden style="width:100%;margin-top:6px">📒 Abrir o painel do meu catálogo</button>
   <button class="btn gh" data-tab="admin" style="width:100%;margin-top:6px">Área do organizador</button>
 </section>
 <style>
@@ -307,6 +352,7 @@ button{cursor:pointer}
       <div class="f">Dias que atende<div class="days" id="aDays"></div></div>
       <div class="two"><label class="f" for="aO">Abre às (hora)<input id="aO" type="number" min="0" max="23" inputmode="numeric" value="9"></label><label class="f" for="aCl">Fecha às (hora)<input id="aCl" type="number" min="1" max="24" inputmode="numeric" value="18"></label></div>
       <div class="f">Confere no mapa <span class="note" style="font-weight:500">O ponto vai sozinho pelo número da casa</span><div class="mapbox small"><svg id="amap" viewBox="30 40 870 1460" role="img" aria-label="Toque para marcar a casa"></svg></div></div>
+      <div class="f">Fotos <span class="note" style="font-weight:500" id="aFh"></span><div class="afotos" id="aFotos"></div></div>
       <div class="chk"><label><input type="checkbox" id="aV"><span>Vizinho verificado</span></label><label><input type="checkbox" id="aTop"><span>★ Destaque</span></label></div>
       <p class="err" id="aErr" role="alert"></p>
       <button class="btn pri" type="submit">Salvar vizinho</button>
@@ -327,7 +373,7 @@ button{cursor:pointer}
     <form class="form" id="ctF" novalidate>
       <h2 style="font-size:18px;font-weight:800">Novo telefone ou link</h2>
       <div class="two"><label class="f" for="ctTp">Tipo<select id="ctTp"><option value="tel">Telefone (ligar)</option><option value="whats">WhatsApp</option><option value="link">Link</option></select></label><label class="f" for="ctO">Ordem<input id="ctO" type="number" inputmode="numeric" value="10"></label></div>
-      <label class="f" for="ctT">Nome<input id="ctT" placeholder="Ex.: Portaria, 2ª via do boleto"></label>
+      <label class="f" for="ctT">Nome<input id="ctT" placeholder="Ex.: Portaria, Aluguel do salão de festas"></label>
       <label class="f" for="ctS">Detalhe <span class="note" style="font-weight:500">(opcional)</span><input id="ctS" placeholder="Ex.: 24 horas"></label>
       <label class="f" for="ctV">Número ou endereço do link<input id="ctV" placeholder="Ex.: 51 3333-4444 ou https://..."></label>
       <p class="err" id="ctErr" role="alert"></p><button class="btn pri" type="submit">Salvar</button>
@@ -368,6 +414,105 @@ button{cursor:pointer}
 .info small{display:block;color:var(--soft);font-size:12px}
 .acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#0f1c19;color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;z-index:40}
+.poi{cursor:pointer}.poi text{paint-order:stroke}
+.poiHd{display:flex;gap:12px;align-items:center}.poiHd .pic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:none}.poiHd .pic svg{width:28px;height:28px}
+.addon{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:2px dashed var(--line);border-radius:18px;padding:14px;background:var(--card);cursor:pointer}
+.addon:has(input:checked){border-style:solid;border-color:var(--pri);background:light-dark(#eef7f4,#16302a)}
+.addon input{width:22px;height:22px;margin-top:2px;accent-color:var(--pri)}
+.addon b{font-size:16px}.addon .pr{font-weight:800;color:var(--pri);white-space:nowrap}
+.addon ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.45;color:var(--mut,#5b6b67)}
+.addon .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.addon small{display:block;margin-top:6px;font-size:13px}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -2px;padding:2px}
+.gal a{flex:0 0 78%;max-width:300px;aspect-ratio:4/3;border-radius:16px;background:#0f1c19 center/cover no-repeat;scroll-snap-align:start;box-shadow:var(--sh)}
+.gal a:only-child{flex-basis:100%;max-width:none}
+.galN{font-size:13px;font-weight:700;color:var(--pri);margin:-4px 0 0}
+.cover.has{background-size:cover!important;background-position:center!important}
+.cover.has svg{display:none}
+.ava.has{background-size:cover!important;background-position:center!important}.ava.has svg{display:none}
+.lbx{position:fixed;inset:0;z-index:60;background:#000e;display:grid;place-items:center;padding:16px}.lbx img{max-width:100%;max-height:100%;border-radius:12px}.lbx span{position:absolute;top:14px;right:18px;color:#fff;font-size:30px;font-weight:700}
+.afotos{display:flex;gap:8px;flex-wrap:wrap}
+.afotos .t{width:74px;height:74px;border-radius:12px;background:#0f1c19 center/cover;position:relative}
+.afotos .t button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#d64545;color:#fff;font-weight:800;line-height:1;cursor:pointer}
+.afotos label{width:74px;height:74px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;font-size:26px;color:var(--pri);cursor:pointer}
+.afotos label input{display:none}
+.help{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.help .hi{font-size:30px;line-height:1}.help b{font-size:16px}.help p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.help .btn{grid-column:1/-1;margin:0}
+.rep{display:block;text-align:center;font-size:14px;font-weight:700;color:var(--soft);text-decoration:underline;padding:6px}
+</style>
+<!-- ===================== CATÁLOGO DIGITAL (R$ 30) ===================== -->
+<style>
+.cbadge{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:11.5px;font-weight:800;color:var(--pri);background:var(--pri2);border-radius:999px;padding:2px 8px}
+.cvh{position:sticky;top:0;z-index:2;background:var(--app);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+.cvh h2{font-size:18px;font-weight:800}.cvh small{display:block;font-size:12.5px;color:var(--soft);font-weight:600}
+.cvb{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px;font-weight:800;line-height:1}
+.cvwrap{padding:12px 14px 18px;display:grid;gap:12px}
+.cvinfo{display:flex;flex-wrap:wrap;gap:6px}.cvinfo span{font-size:12.5px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.cvwarn{background:var(--yel2);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.cvq{border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px;background:var(--card);font-size:16px;width:100%}
+.cvcats{display:flex;gap:6px;overflow-x:auto;margin:0 -14px;padding:0 14px 2px;scrollbar-width:none}
+.cvcats button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.cvcats button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.cvsec h3{font-size:15px;font-weight:800;margin:4px 0 8px}
+.cvl{display:grid;gap:8px}
+.ci{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:10px;box-shadow:var(--sh);text-align:left;border:0;width:100%}
+.ci .th{width:64px;height:64px;border-radius:12px;background:var(--pri2) center/cover no-repeat;display:grid;place-items:center;font-size:24px}
+.ci b{display:block;font-size:14.5px;line-height:1.25}
+.ci .d{font-size:12.5px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.ci .pr{font-weight:800;font-size:14px;color:var(--pri);margin-top:3px;display:block}
+.ci.off{opacity:.55}.ci .tag{font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;margin-left:4px;vertical-align:1px}
+.tag.es{background:var(--line);color:var(--soft)}.tag.ul{background:var(--yel);color:#2b2000}.tag.oc{background:var(--line);color:var(--soft)}
+.add{width:38px;height:38px;border-radius:12px;border:0;background:var(--pri);color:#fff;font-size:22px;font-weight:800;line-height:1;display:grid;place-items:center}
+.stp{display:inline-flex;align-items:center;gap:2px;background:var(--pri2);border-radius:12px;padding:2px}
+.stp button{width:34px;height:34px;border:0;border-radius:10px;background:var(--card);font-size:18px;font-weight:800;color:var(--pri);line-height:1}
+.stp b{min-width:26px;text-align:center;font-size:15px}
+.cvfoot{position:sticky;bottom:0;z-index:2;background:var(--app);padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.cvfoot .btn{width:100%;justify-content:space-between}
+.og{display:grid;gap:6px;background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.og .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.og .hd b{font-size:15px}
+.og .rq{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--line);color:var(--soft)}.og .rq.need{background:var(--yel);color:#2b2000}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px solid var(--line);font-weight:600;font-size:14.5px}
+.opt input{width:20px;height:20px;accent-color:var(--pri);flex:none}.opt span{flex:1}.opt small{font-weight:800;color:var(--pri);font-size:13px}
+.cbig{width:100%;aspect-ratio:16/10;border-radius:18px;background:var(--pri2) center/cover no-repeat;display:grid;place-items:center;font-size:44px}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;box-shadow:var(--sh)}
+.cl small{display:block;color:var(--soft);font-size:12.5px}.cl .pr{display:block;font-weight:800;color:var(--pri);font-size:13.5px}
+.tot{display:grid;gap:4px;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--sh);font-size:14px}
+.tot div{display:flex;justify-content:space-between}.tot .big{font-size:17px;font-weight:800;border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+/* painel do comerciante */
+.ptop{display:flex;gap:8px;flex-wrap:wrap}.ptop .btn{flex:1 1 140px}
+.pmod{display:grid;gap:8px}.pmod button{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px;font-weight:800;font-size:15px}
+.pmod button span{font-size:28px}.pmod button small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+.pmod button[aria-pressed=true]{border-color:var(--pri);background:var(--pri2)}
+details.form summary{font-weight:800;font-size:16px;cursor:pointer;list-style:none}details.form summary::after{content:' ▾';color:var(--soft)}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-weight:700;font-size:14px}
+.tg small{display:block;font-weight:500;color:var(--soft);font-size:12.5px}
+.sw{flex:none;width:52px;height:30px;border-radius:999px;border:0;background:var(--line);position:relative;transition:background .15s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .15s}
+.sw[aria-pressed=true]{background:var(--pri)}.sw[aria-pressed=true]::after{left:25px}
+.pi{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:8px 10px;box-shadow:var(--sh)}
+.pi .th{width:52px;height:52px;border-radius:10px;background:var(--pri2) center/cover no-repeat;display:grid;place-items:center;font-size:20px}
+.pi b{display:block;font-size:14px;line-height:1.25}.pi small{font-size:12.5px;color:var(--soft)}
+.pi .ctl{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pi.oc{opacity:.6}
+.oge{display:grid;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:10px;background:var(--app)}
+.oge .r{display:grid;grid-template-columns:minmax(0,1fr) 92px 34px;gap:6px}
+.oge input,.oge select{border:1.5px solid var(--line);border-radius:10px;min-height:40px;padding:6px 10px;background:var(--card);font-size:15px;width:100%}
+.oge .x{border:0;border-radius:10px;background:light-dark(#fde8e8,#3a1717);color:var(--red);font-weight:800;font-size:16px}
+.lnk{font-size:12.5px;word-break:break-all;background:var(--app);border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+</style>
+
+<section id="painel" class="page" hidden>
+  <div id="pBody"><p class="note">Carregando teu catálogo...</p></div>
+</section>
+
+<style>
+body.big{zoom:1.18}
+.poster{background:#fff;color:#14201d;border:3px solid var(--pri);border-radius:20px;padding:22px 18px;text-align:center;display:grid;gap:6px;justify-items:center}
+.poster small{color:var(--pri);font-weight:800;font-size:13px;letter-spacing:.04em}.poster h2{font-size:26px;font-weight:800;line-height:1.15}
+.poster p{margin:0;font-weight:600}.poster .qr{width:min(260px,78%)}.poster .qr svg{width:100%;height:auto;display:block}
+.poster b{color:var(--pri);font-size:16px}.poster span{font-size:12px;color:#55625e;word-break:break-all}
+@media print{body{zoom:1!important}body.printing *{visibility:hidden!important}body.printing #poster,body.printing #poster *{visibility:visible!important}body.printing #poster{position:fixed;left:0;top:0;width:100%;border-width:4px}body.printing #poster .qr{width:60%}}
 </style>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dName"><div class="panel" id="panel"></div></div>
 <div class="toast" id="toast" hidden></div>
@@ -407,7 +552,7 @@ const D=['dom','seg','ter','qua','qui','sex','sáb'];
 const DEF=[
  {id:1,x:300,y:205,n:'Açaí da Rua C',c:'comida',d:'Açaí no copo e na tigela, com frutas e complementos à vontade. Entrega dentro do condomínio.',r:'Rua C',days:[0,1,2,3,4,5,6],o:14,cl:22,k:'açai acai sorvete doce',top:1,v:1},
  {id:2,x:330,y:150,n:'Marmitas da Dona Lena',c:'comida',d:'Marmita caseira do dia, tamanho P e G. Encomenda até as 10h.',r:'Rua F',days:[1,2,3,4,5],o:9,cl:14,k:'marmita almoço comida caseira',top:1,v:1},
- {id:3,x:265,y:366,n:'Internet e sites',c:'tec',d:'Wi-Fi que não pega, roteador, repetidor, câmera e computador. Também faço site, cardápio digital e artes pra quem vende.',r:'Rua G, casa 306',tel:'51996694625',days:[1,2,3,4,5,6],o:18,cl:22,k:'internet wifi wi-fi roteador tecnico computador pc celular site arte cardapio camera',top:1,v:1,real:1},
+ {id:3,x:265,y:366,n:'Internet e sites',c:'tec',d:'Wi-Fi que não pega, roteador, repetidor, câmera e computador. Também faço site, cardápio digital e artes pra quem vende.',r:'Rua G',tel:'51900000000',days:[1,2,3,4,5,6],o:18,cl:22,k:'internet wifi wi-fi roteador tecnico computador pc celular site arte cardapio camera',top:1,v:1,real:1},
  {id:4,x:240,y:434,n:'Açaí Point da Jéssica',c:'comida',d:'Açaí de 300 a 700 ml, creme de cupuaçu e milkshake.',r:'Rua J',days:[5,6,0],o:15,cl:22,k:'açai acai sorvete milkshake',v:1},
  {id:5,x:260,y:285,n:'Doces da Bia',c:'comida',d:'Bolo de pote, brigadeiro gourmet e encomendas pra festa.',r:'Rua A',days:[1,2,3,4,5,6],o:10,cl:19,k:'doce bolo brigadeiro festa confeitaria',v:1},
  {id:6,x:330,y:491,n:'Studio Unhas Carol',c:'beleza',d:'Manicure, pedicure, alongamento e esmaltação em gel.',r:'Rua J',days:[2,3,4,5,6],o:9,cl:19,k:'unha manicure pedicure gel',v:1},
@@ -431,20 +576,21 @@ const saveAds=()=>{try{localStorage.setItem('gvc-mine',JSON.stringify(mine));loc
 const liveAds=()=>ADS.filter(a=>Date.now()-a.ts<15*24*H).sort((a,b)=>b.ts-a.ts);
 const money=p=>p?'R$ '+Number(p).toLocaleString('pt-BR',{maximumFractionDigits:2}):'Grátis';
 const ago=ts=>{const m=Math.max(1,Math.round((Date.now()-ts)/6e4));return m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} ${Math.round(m/1440)===1?'dia':'dias'}`};
-let SAMPLE=[];
+let SAMPLE=[],CATV={},CATK={};
 const SB_URL='https://baywxuhjfgblsfyoctwc.supabase.co',SB_KEY='sb_publishable_F8eu7MlDfT_ohydpjNbfdg_ICb68C8_';
 const HD=()=>Object.assign({apikey:SB_KEY},SB_KEY.startsWith('eyJ')?{Authorization:'Bearer '+SB_KEY}:{});
 const api=async p=>{const r=await fetch(SB_URL+'/rest/v1/'+p,{headers:HD()});if(!r.ok)throw new Error(await r.text());return r.json()};
 const rpc=async(fn,b)=>{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},HD()),body:JSON.stringify(b||{})});const t=await r.text();if(!r.ok)throw new Error(t);return t?JSON.parse(t):null};
 const upFoto=async blob=>{const nm=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';const r=await fetch(SB_URL+'/storage/v1/object/fotos/'+nm,{method:'POST',headers:Object.assign({'Content-Type':'image/jpeg'},HD()),body:blob});if(!r.ok)throw new Error(await r.text());return SB_URL+'/storage/v1/object/public/fotos/'+nm};
-const mapV=v=>({id:v.id,n:v.nome,c:v.cat,d:v.descricao,r:v.rua||'',k:v.kw||'',tel:v.whatsapp||'',days:v.dias||[],o:v.abre,cl:v.fecha,v:v.verificado?1:0,top:v.destaque?1:0,...xy(v.rua)});
+const mapV=v=>({id:v.id,n:v.nome,c:v.cat,d:v.descricao,r:v.rua||'',k:v.kw||'',tel:v.whatsapp||'',days:v.dias||[],o:v.abre,cl:v.fecha,v:v.verificado?1:0,top:v.destaque?1:0,f:(v.fotos||[]).map(galOk).filter(Boolean),...xy(v.rua)});
 const safeImg=u=>/^https:\/\/baywxuhjfgblsfyoctwc\.supabase\.co\/storage\/v1\/object\/public\/fotos\/[A-Za-z0-9._-]+\.jpg$/.test(u||'')?u:null;
 const admRpc=async(fn,b)=>{const r=await rpc(fn,b);if(r===null||r===false)throw new Error('senha');return r};
+const galOk=u=>safeImg(u);
 const mapA=a=>({id:a.id,t:a.titulo,p:+a.preco,c:a.categoria,d:a.detalhes||'',r:a.rua||'',tel:a.whatsapp,img:safeImg(a.foto),...xy(a.rua),ts:Date.parse(a.created_at)});
 let loaded=false;
-async function loadAll(){try{const[v,a,av,ct]=await Promise.all([api('vizinhos?select=*&order=destaque.desc,id.asc'),api('anuncios?select=*'),api('avisos?select=*&order=created_at.desc&limit=30'),api('contatos?select=*&order=ordem.asc,id.asc')]);
- SAMPLE=v.map(mapV);ADS=a.map(mapA);AV=av;CT=ct;loaded=true;mine=mine.filter(id=>ADS.some(x=>x.id===id));saveAds();
- setVer();render();renderFavs();renderCondo();if(!$('desapega').hidden)renderAds();if(!$('mapa').hidden)renderMap();if(!$('admin').hidden&&ADM)renderAdm()}catch(e){console.error(e);toast('Sem conexão. Puxa a tela pra atualizar.')}}
+async function loadAll(){try{const[ck,cv,v,a,av,ct]=await Promise.all([api('cat_itens_pub?select=vizinho_id,nome,categoria&limit=5000').catch(()=>[]),api('catalogo_pub?select=*').catch(()=>[]),api('vizinhos?select=*&order=destaque.desc,id.asc'),api('anuncios?select=*'),api('avisos?select=*&order=created_at.desc&limit=30'),api('contatos?select=*&order=ordem.asc,id.asc')]);
+ SAMPLE=v.map(mapV);CATV={};cv.forEach(c=>CATV[c.vizinho_id]=c);CATK={};ck.forEach(i=>CATK[i.vizinho_id]=(CATK[i.vizinho_id]||'')+' '+i.nome+' '+i.categoria);ADS=a.map(mapA);AV=av;CT=ct;loaded=true;mine=mine.filter(id=>ADS.some(x=>x.id===id));saveAds();
+ setVer();render();renderFavs();renderCondo();if(!$('desapega').hidden)renderAds();if(!$('mapa').hidden)renderMap();if(!$('admin').hidden&&ADM)renderAdm();typeof catAfterLoad==='function'&&catAfterLoad()}catch(e){console.error(e);toast('Sem conexão. Puxa a tela pra atualizar.')}}
 const saveData=()=>{};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -468,18 +614,18 @@ const stHtml=x=>{const s=status(x);return `<span class="st"><span class="${s.ope
 $('cats').innerHTML=CATS.map(c=>`<button class="cat" data-c="${c[0]}" aria-pressed="false"><i style="background:${c[3]};color:${c[2]}">${sv(c[0])}</i>${c[1]}</button>`).join('');
 $('fCat').innerHTML=CATS.map(c=>`<option>${c[1]}</option>`).join('');
 
-function li(x){const c=catOf(x.c);return `<button class="li" data-id="${x.id}"><span class="ava" style="background:${c[2]}">${sv(x.c)}</span><span><h3>${esc(x.n)}${x.v?SHIELD:''}</h3><p>${esc(x.d)}</p>${stHtml(x)}</span>${CHEV}</button>`}
-function hc(x){const c=catOf(x.c);return `<button class="hc" data-id="${x.id}"><span class="cover" style="background:linear-gradient(135deg,${c[2]},${c[2]}cc)">${sv(x.c)}<span class="badge">★ Destaque</span></span><span class="b"><h3>${esc(x.n)}</h3><span class="note">${c[1]} · ${esc(x.r)}</span>${stHtml(x)}</span></button>`}
+function li(x){const c=catOf(x.c);return `<button class="li" data-id="${x.id}"><span class="ava${(x.f||[]).map(galOk).filter(Boolean)[0]?' has':''}" style="background:${(x.f||[]).map(galOk).filter(Boolean)[0]?`#0f1c19 url('${(x.f||[]).map(galOk).filter(Boolean)[0]}')`:c[2]}">${sv(x.c)}</span><span><h3>${esc(x.n)}${x.v?SHIELD:''}</h3><p>${esc(x.d)}</p>${stHtml(x)}${CATV[x.id]?'<span class="cbadge">📒 Catálogo</span>':''}</span>${CHEV}</button>`}
+function hc(x){const c=catOf(x.c);return `<button class="hc" data-id="${x.id}"><span class="cover${(x.f||[]).map(galOk).filter(Boolean)[0]?' has':''}" style="background:${(x.f||[]).map(galOk).filter(Boolean)[0]?`#0f1c19 url('${(x.f||[]).map(galOk).filter(Boolean)[0]}')`:`linear-gradient(135deg,${c[2]},${c[2]}cc)`}">${sv(x.c)}<span class="badge">★ Destaque</span></span><span class="b"><h3>${esc(x.n)}</h3><span class="note">${c[1]} · ${esc(x.r)}</span>${stHtml(x)}</span></button>`}
 function render(){
   const q=norm($('q').value.trim());$('clr').hidden=!q;
   const terms=q.split(/\s+/).filter(Boolean).map(t=>t.replace(/(ico|ica|eiro|eira|s)$/,''));
-  const hit=x=>(!cat||x.c===cat)&&(!terms.length||terms.every(t=>norm(x.n+' '+x.d+' '+x.k+' '+catOf(x.c)[1]).includes(t)))&&(!openOnly||status(x).open);
+  const hit=x=>(!cat||x.c===cat)&&(!terms.length||terms.every(t=>norm(x.n+' '+x.d+' '+x.k+' '+catOf(x.c)[1]+' '+(CATK[x.id]||'')).includes(t)))&&(!openOnly||status(x).open);
   const list=SAMPLE.filter(hit).sort((a,b)=>(b.top||0)-(a.top||0)||status(b).open-status(a).open);
   const filtering=q||cat||openOnly;
   $('dest').innerHTML=SAMPLE.filter(x=>x.top).map(hc).join('');
   const ah=terms.length?liveAds().filter(a=>terms.every(t=>norm(a.t+' '+a.d+' '+adCat(a.c)[1]).includes(t))):[];
   $('adRes').hidden=!ah.length;$('adResG').innerHTML=ah.slice(0,6).map(adCard).join('');
-  $('adHome').hidden=!!(q||cat);$('condoHome').hidden=!!(q||cat);$('adCar').innerHTML=liveAds().slice(0,8).map(adCard).join('')||`<button class="empty" data-tab="vender" style="flex:1;margin:0 16px;width:100%"><b>${loaded?'Ainda não tem anúncios':'Carregando anúncios...'}</b><span>${loaded?'Tem algo parado em casa? Seja o primeiro a anunciar, é grátis.':''}</span></button>`;
+  $('adHome').hidden=!!(q||cat);if(q||cat)$('instSec').hidden=true;$('condoHome').hidden=!!(q||cat);$('adCar').innerHTML=liveAds().slice(0,8).map(adCard).join('')||`<button class="empty" data-tab="vender" style="flex:1;margin:0 16px;width:100%"><b>${loaded?'Ainda não tem anúncios':'Carregando anúncios...'}</b><span>${loaded?'Tem algo parado em casa? Seja o primeiro a anunciar, é grátis.':''}</span></button>`;
   $('destSec').hidden=!!(q||cat);$('promoSec').hidden=!!(q||cat);
   $('all').innerHTML=list.map(li).join('');
   $('listTitle').textContent=q?`Resultados pra "${$('q').value.trim()}"`:cat?catOf(cat)[1]:'Vizinhos no guia';
@@ -496,10 +642,13 @@ function openDetail(id){
   $('panel').innerHTML=`<div class="ph" style="background:linear-gradient(135deg,${c[2]},${c[2]}bb)"><span class="grab"></span>${sv(x.c,'class="big"')}<button class="ic h" id="favBtn" aria-pressed="${fav}" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="ic x" id="closeD" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="pb"><div><h2 id="dName">${esc(x.n)}</h2><div class="chips" style="margin-top:8px"><span class="chip g">${c[1]}</span>${x.v?`<span class="chip v">${SHIELD}Vizinho verificado</span>`:''}${x.top?'<span class="chip y">★ Destaque</span>':''}</div></div>
   <p>${esc(x.d)}</p>
+  ${(()=>{const g=(x.f||[]).map(galOk).filter(Boolean);return g.length?`<div class="gal" aria-label="Fotos">${g.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener" style="background-image:url('${u}')" aria-label="Foto ${i+1} de ${g.length}"></a>`).join('')}</div>${g.length>1?`<p class="galN">📷 ${g.length} fotos · arrasta pro lado</p>`:''}`:''})()}
   <div class="info"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>${stHtml(x)}<small>${esc(daysTxt(x))}</small></span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>${esc(x.r)}<small>Dentro do condomínio</small></span></div>${x.v?`<div>${SHIELD.replace('<svg','<svg style="color:var(--pri)"')}<span>Mora no condomínio<small>Confirmado pelo organizador do guia</small></span></div>`:''}</div>
   ${x.x!=null?`<button class="btn gh" id="seeMap" type="button">Ver a casa no mapa</button>`:''}
+  ${CATV[x.id]?`<button class="btn pri" type="button" data-catopen="${x.id}">📒 Ver catálogo e fazer pedido</button>`:''}
   <div class="acts"><a class="btn wa" href="${href}" target="_blank" rel="noopener">${WA}Chamar no WhatsApp</a><button class="btn gh" id="share" aria-label="Copiar o nome pra indicar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button></div>
-  </div>`;
+  
+  <a class="rep" target="_blank" rel="noopener" href="${esc(supLink('Oi! Quero avisar sobre um perfil do Guia Viver Coometal:\n\n'+x.n+' · '+(x.r||'')+' · nº '+x.id+'\n\nO que aconteceu: '))}">🚩 Avisar a Administração sobre este perfil</a></div>`;
   $('sheet').hidden=false;$('closeD').focus();
   $('closeD').onclick=closeD;
   if($('seeMap'))$('seeMap').onclick=()=>{closeD();mapFocus=id;mapFind=0;mapCat=null;tab('mapa');zoomTo(2,x.x,x.y)};
@@ -515,7 +664,7 @@ let tt;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearT
 function renderFavs(){const l=SAMPLE.filter(x=>favs.includes(x.id));$('favList').innerHTML=l.map(li).join('');$('favEmpty').hidden=l.length>0}
 function tab(t){
   const show=t==='buscar'?'home':t;
-  ['home','mapa','favs','anunciar','admin','desapega','vender','condo'].forEach(id=>$(id).hidden=id!==show);
+  ['home','mapa','favs','anunciar','admin','desapega','vender','condo','painel'].forEach(id=>$(id).hidden=id!==show);
   document.querySelectorAll('.nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.tab===t));
   document.querySelectorAll('.nav button[aria-current]').forEach(b=>b.setAttribute('aria-current','page'));
   document.querySelector('.top').hidden=show!=='home';if(t==='admin'){if(ADM)renderAdm();else prepLock()}if(t==='mapa')renderMap();if(t==='desapega')renderAds();if(t==='vender')drawVmap();
@@ -525,6 +674,10 @@ function tab(t){
 }
 document.addEventListener('click',e=>{const ex=e.target.closest('[data-ex]');if(ex){e.preventDefault();toast('Exemplo: aqui entra o contato ou link real');return}const b=e.target.closest('[data-tab]');if(b){e.preventDefault();tab(b.dataset.tab);if(b.dataset.go)setTimeout(()=>$(b.dataset.go).scrollIntoView({block:'start'}),60)}});
 
+const CAT_PRECO='R$ 30';$('catPr').textContent=CAT_PRECO+' · valor único';
+const SUP='5551900000000';const supLink=t=>'https://wa.me/'+SUP+'?text='+encodeURIComponent(t);
+const SUP_MSG='Oi! Preciso de ajuda com o Guia Viver Coometal:\n\n';
+document.querySelectorAll('[data-sup]').forEach(a=>a.href=supLink(SUP_MSG));
 $('f').addEventListener('submit',e=>{
   e.preventDefault();const v=id=>$(id).value.trim();
   if(!v('fName')){$('err').textContent='Coloca o nome do negócio.';return}
@@ -532,8 +685,8 @@ $('f').addEventListener('submit',e=>{
   if(v('fTel').replace(/\D/g,'').length<10){$('err').textContent='Coloca o WhatsApp com DDD.';return}
   $('err').textContent='';
   const plan=document.querySelector('input[name=plan]:checked').value;
-  const msg=`Oi! Quero entrar no Guia Viver Coometal:\n\nNome: ${v('fName')}\nCategoria: ${$('fCat').value}\nO que faço: ${v('fDesc')}\nRua e casa: ${v('fRua')||'-'}\nDias e horário: ${v('fHor')||'-'}\nWhatsApp: ${v('fTel')}\nPlano: ${plan}`;
-  $('sendLink').href='https://wa.me/5551996694625?text='+encodeURIComponent(msg);$('sent').hidden=false;$('sendLink').scrollIntoView({behavior:'smooth',block:'center'});
+  const msg=`Oi! Quero entrar no Guia Viver Coometal:\n\nNome: ${v('fName')}\nCategoria: ${$('fCat').value}\nO que faço: ${v('fDesc')}\nRua e casa: ${v('fRua')||'-'}\nDias e horário: ${v('fHor')||'-'}\nWhatsApp: ${v('fTel')}\nPlano: ${plan}\nFotos: vou mandar aqui na conversa\nCatálogo digital: ${$('fCatDig').checked?'Sim, quero ('+CAT_PRECO+', valor único)':'Não'}`;
+  $('sentCat').hidden=!$('fCatDig').checked;$('sendLink').href='https://wa.me/5551900000000?text='+encodeURIComponent(msg);$('sent').hidden=false;$('sendLink').scrollIntoView({behavior:'smooth',block:'center'});
 });
 const NS='http://www.w3.org/2000/svg';
 const GR=[['Acesso Coometal','r',[[1,412,782],[42,1347,852]]],['Acesso dos Butiás','c',[[43,483,695],[51,520,517]]],['Acesso das Araucárias','r',[[52,372,523],[56,465,523]]],['Acesso das Araucárias','c',[[57,177,478],[60,138,420],[63,95,362],[65,77,311]]],['Acesso das Araucárias','r',[[66,281,447],[72,420,447]]],['Acesso das Araucárias','r',[[73,490,440],[75,535,440]]],['Acesso das Figueiras','r',[[76,235,395],[86,465,390]]],['Acesso das Figueiras','r',[[87,533,378],[88,554,378]]],['Acesso dos Butiás','c',[[89,570,690],[97,605,512],[98,615,488],[103,637,378]]],['Acesso dos Araçás','c',[[104,625,697],[118,687,390]]],['Acesso dos Araçás','c',[[119,705,698],[134,780,368]]],['Acesso das Taquaras','c',[[135,760,710],[150,825,380]]],['Acesso das Figueiras','r',[[151,160,318],[180,820,295]]],['Acesso das Taquaras','c',[[181,845,718],[203,917,232]]],['Acesso das Pitangueiras','c',[[204,902,712],[227,1007,205]]],['Acesso das Pitangueiras','c',[[228,983,735],[254,1098,163]]],['Acesso dos Jerivás','c',[[255,1040,724],[281,1155,152]]],['Acesso dos Jerivás','c',[[282,1120,745],[310,1243,127]]],['Acesso das Aroeiras','c',[[311,1178,756],[340,1300,115]]],['Acesso das Aroeiras','c',[[341,1258,758],[369,1373,140]]],['Acesso das Rochas','c',[[370,1310,768],[394,1405,240]]],['Acesso das Rochas','c',[[395,1390,785],[409,1438,473]]],['Acesso das Rochas','c',[[410,1468,342],[412,1476,300]]],['Acesso das Taquaras','r',[[413,915,162],[418,1018,108],[425,1165,68],[435,1383,22]]],['Acesso das Taquaras','c',[[436,1475,258],[446,1440,47]]]];
@@ -551,7 +704,7 @@ let BASE='';
  BASE=`<polygon points="${T(BOUND).join(' ')}" fill="light-dark(#f7faf8,#15201d)" stroke="light-dark(#d6e0dc,#2a3a35)" stroke-width="3"/>`+ROADS.map(([,p])=>pl(p,'light-dark(#d3ddd9,#2c3c37)',20)).join('')+ROADS.map(([,p])=>pl(p,'light-dark(#ffffff,#22302c)',15)).join('')
  +`<g fill="light-dark(#e3e9e6,#24322e)" stroke="light-dark(#cfd8d4,#31413c)" stroke-width="1">${rc}</g><g class="hnums" font-size="9" font-weight="700" fill="light-dark(#6f827d,#8fa39d)" text-anchor="middle">${nm}</g>`
  +ROADS.map(([n,p],i)=>n?`<path id="rd${i}" d="M${T(p).map(q=>q.join(' ')).join(' L')}" fill="none"/><text font-size="13" font-weight="800" fill="light-dark(#4d615c,#b5c7c2)" stroke="light-dark(#ffffff,#22302c)" stroke-width="4" paint-order="stroke" dy="4.5"><textPath href="#rd${i}" startOffset="${i===0?'22%':i===2?'50%':'42%'}" text-anchor="middle">${n}</textPath></text>`:'').join('')
- +`<text x="168" y="318" font-size="13" font-weight="800" fill="#0e7c66" text-anchor="middle">Entrada</text>`}
+ }
 SAMPLE.forEach(s=>Object.assign(s,xy(s.r)));ADS.forEach(a=>Object.assign(a,xy(a.r)));
 let ZOOM=1;const ZL=[1,1.8,2.8,4];const PSc=()=>2/Math.pow(ZOOM,.55);let mapFind=0;
 function zoomTo(z,fx,fy){ZOOM=z;$('map').style.width=(100*z)+'%';$('mapbox').classList.toggle('zin',z>=1.8);renderMap();
@@ -563,9 +716,20 @@ $('mchips').addEventListener('click',e=>{const b=e.target.closest('[data-mc]');i
 function renderMap(){document.querySelectorAll('#mchips button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.mc||null)===mapCat));
  const al=(!mapCat||mapCat==='ads')?liveAds().filter(a=>a.x!=null):[];
  const l=SAMPLE.filter(x=>x.x!=null&&(!mapCat||x.c===mapCat)).sort((a,b)=>(a.id===mapFocus)-(b.id===mapFocus)||a.y-b.y);
- $('map').innerHTML=BASE+al.map(adPin).join('')+l.map(x=>pinSvg(x,'pin'+(x.id===mapFocus?' focus':''))).join('');
+ $('map').innerHTML=BASE+POI.map(poiSvg).join('')+al.map(adPin).join('')+l.map(x=>pinSvg(x,'pin'+(x.id===mapFocus?' focus':''))).join('');
  $('mCount').textContent=(mapCat==='ads'?'':l.length+(l.length===1?' vizinho':' vizinhos'))+(mapCat==='ads'?'':al.length?' e ':'')+(al.length?al.length+(al.length===1?' anúncio':' anúncios'):'')+' no mapa';
  if(mapFind&&HS[mapFind]){const h=HS[mapFind];$('map').insertAdjacentHTML('beforeend',`<circle cx="${h.x}" cy="${h.y}" r="26" fill="none" stroke="#ffc83d" stroke-width="7"/><circle cx="${h.x}" cy="${h.y}" r="26" fill="none" stroke="#e0a800" stroke-width="2"/>`)}}
+const POI=[{k:'portaria',n:'Portaria',x:150,y:318,c:'#1f3b57',rx:/portaria|porteiro|guarita/,sub:'Na entrada do condomínio · Acesso Coometal',ico:'<path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-6h6v6"/><path d="M3 21h18"/>',vazio:'O telefone da portaria aparece aqui assim que a Administração cadastrar.'},
+ {k:'salao',n:'Salão de festas',x:242,y:366,c:'#b5418a',rx:/sal[aã]o|festa/,sub:'Ao lado da portaria',ico:'<path d="M12 3a5 5 0 0 1 5 5c0 3.5-3 6-5 6s-5-2.5-5-6a5 5 0 0 1 5-5z"/><path d="M12 14l-1 2h2z"/><path d="M12 16c0 2-2 2-2 5"/>',vazio:'Em breve: reserva e aluguel do salão por aqui. Por enquanto, fale com a Administração.'}];
+const poiSvg=p=>`<g class="poi" data-poi="${p.k}" role="button" aria-label="${p.n}" transform="translate(${p.x} ${p.y}) scale(${PSc()})"><rect x="-17" y="-17" width="34" height="34" rx="9" fill="${p.c}" stroke="#fff" stroke-width="3"/><svg x="-10" y="-10" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p.ico}</svg><text ${p.k==='salao'?'x="22" y="5" text-anchor="start"':'y="32" text-anchor="middle"'} font-size="12" font-weight="800" fill="${p.c}" stroke="light-dark(#fff,#15201d)" stroke-width="4">${p.n}</text><title>${p.n}</title></g>`;
+function openPoi(k){const p=POI.find(x=>x.k===k);if(!p)return;
+ const rows=[...document.querySelectorAll('#condo .crow')].filter(a=>p.rx.test(norm(a.textContent))).map(a=>a.outerHTML);
+ const adm=k==='salao'&&!rows.length?[...document.querySelectorAll('#condo .crow')].filter(a=>/administra/.test(norm(a.textContent))).slice(0,1).map(a=>a.outerHTML):[];
+ $('panel').innerHTML=`<div class="pb" style="padding-top:22px"><div class="poiHd"><span class="pic" style="background:${p.c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.ico}</svg></span><div style="flex:1"><h2 id="dName">${p.n}</h2><p class="note" style="margin:2px 0 0">${p.sub}</p></div><button class="ic" id="closeD" style="position:static;flex:none" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ ${rows.length?`<div class="list">${rows.join('')}</div>`:`<p class="note" style="margin:0">${p.vazio}</p>${adm.length?`<div class="list">${adm.join('')}</div>`:''}`}
+ <button class="btn gh" type="button" data-tab="condo" data-go="${k==='salao'?'cLinks':'cTel'}" id="poiAll">${k==='salao'?'Ver links do condomínio':'Ver todos os telefones'}</button></div>`;
+ $('sheet').hidden=false;$('closeD').focus();$('closeD').onclick=closeD;$('poiAll').addEventListener('click',closeD)}
+document.addEventListener('click',e=>{const p=e.target.closest('[data-poi]');if(p){e.stopPropagation();openPoi(p.dataset.poi)}},true);
 const zStep=d=>{const i=Math.max(0,Math.min(ZL.length-1,ZL.indexOf(ZOOM)+d));const bx=$('mapbox'),cx=(bx.scrollLeft+bx.clientWidth/2)/bx.scrollWidth*870+30,cy=(bx.scrollTop+bx.clientHeight/2)/bx.scrollHeight*1460+40;zoomTo(ZL[i],cx,cy)};
 $('zIn').onclick=()=>zStep(1);$('zOut').onclick=()=>zStep(-1);
 $('mFind').addEventListener('input',()=>{const n=+$('mFind').value;if(HS[n]){mapFind=n;mapCat=null;zoomTo(2.8,HS[n].x,HS[n].y);$('mFindH').textContent='📍 Casa '+n+' · '+HS[n].rua}else{mapFind=0;$('mFindH').textContent=$('mFind').value?'Número entre 1 e 446':'';renderMap()}});
@@ -592,7 +756,7 @@ function openAd(id){const a=ADS.find(x=>x.id===id);if(!a)return;const c=adCat(a.
  ${a.x!=null?'<button class="btn gh" id="seeMap" type="button">Ver a casa no mapa</button>':''}
  ${my?'<div class="two"><button class="btn pri" id="sold" type="button">Já vendi</button><button class="btn gh" id="renew" type="button">Renovar 15 dias</button></div>':`<a class="btn wa" href="${href}" target="_blank" rel="noopener">${WA}Chamar no WhatsApp</a>`}
  
- <p class="note" style="margin:0">Dica: combina de ver o produto antes de pagar e não manda dinheiro adiantado.</p></div>`;
+ <p class="note" style="margin:0">Dica: combina de ver o produto antes de pagar e não manda dinheiro adiantado.</p>${my?'':`<a class="rep" target="_blank" rel="noopener" href="${esc(supLink('Oi! Quero denunciar um anúncio do Desapega:\n\n"'+a.t+'" ('+money(a.p)+') · nº '+a.id+'\n\nMotivo: '))}">🚩 Denunciar este anúncio</a>`}</div>`;
  $('sheet').hidden=false;$('closeD').focus();$('closeD').onclick=closeD;
  if($('seeMap'))$('seeMap').onclick=()=>{closeD();mapFocus=null;mapFind=casaNum(a.r);mapCat=null;tab('mapa');zoomTo(2,a.x,a.y)};
  if($('sold'))$('sold').onclick=async()=>{try{await rpc('anuncio_vendido',{aid:id,tk:TOK[id]});mine=mine.filter(x=>x!==id);delete TOK[id];saveAds();closeD();toast('Parabéns pela venda! Anúncio tirado');loadAll()}catch(_){toast('Não deu agora. Tenta de novo.')}};
@@ -634,7 +798,7 @@ const rows=(l,f)=>l.map(f).join('');
 function renderAdm(){const la=liveAds();$('admAdCount').textContent=la.length;
  $('admAds').innerHTML=rows(la,a=>`<div class="arow"><span><b>${esc(a.t)}</b><small>${money(a.p)} · ${esc(a.r||'-')} · ${ago(a.ts)}</small></span><button class="mini" type="button" data-ad="${a.id}">Ver</button><button class="mini del" type="button" data-rm="ads:${a.id}">Tirar</button></div>`);
  $('admCount').textContent=SAMPLE.length;
- $('admList').innerHTML=rows(SAMPLE,x=>`<div class="arow"><span><b>${esc(x.n)}</b><small>${catOf(x.c)[1]} · ${esc(x.r||'-')}${x.v?' · verificado':''}${x.top?' · destaque':''}</small></span><button class="mini" type="button" data-ed="${x.id}">Editar</button><button class="mini del" type="button" data-rm="vizinhos:${x.id}">Tirar</button></div>`);
+ $('admList').innerHTML=rows(SAMPLE,x=>`<div class="arow" style="grid-template-columns:minmax(0,1fr) auto auto auto"><span><b>${esc(x.n)}</b><small>${catOf(x.c)[1]} · ${esc(x.r||'-')}${x.v?' · verificado':''}${x.top?' · destaque':''}</small></span><button class="mini" type="button" data-catadm="${x.id}" aria-label="Catálogo">📒${CATV[x.id]?'✓':''}</button><button class="mini" type="button" data-ed="${x.id}">Editar</button><button class="mini del" type="button" data-rm="vizinhos:${x.id}">Tirar</button></div>`);
  $('admAv').innerHTML=rows(AV,x=>`<div class="arow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(x.titulo)}</b><small>${esc(x.autor||'')} · ${ago(Date.parse(x.created_at))}</small></span><button class="mini del" type="button" data-rm="avisos:${x.id}">Tirar</button></div>`);
  $('admCt').innerHTML=rows(CT,x=>`<div class="arow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(x.titulo)}</b><small>${esc(x.valor)}</small></span><button class="mini del" type="button" data-rm="contatos:${x.id}">Tirar</button></div>`)}
 let hasPw=true;
@@ -647,19 +811,29 @@ async function unlock(){const p=$('pin').value;if(!p)return;$('pinErr').textCont
  catch(_){$('pinErr').textContent='Não deu pra entrar agora. Tenta de novo.'}}
 $('pinGo').onclick=unlock;$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 $('aOut').onclick=()=>{ADM=null;$('adm').hidden=true;$('lock').hidden=false;prepLock()};
-function clearForm(){editId=null;apos=null;setTimeout(drawAmap);$('af').reset();$('aO').value=9;$('aCl').value=18;$('aDays').querySelectorAll('input').forEach(i=>i.checked=i.value!=='0');$('afT').textContent='Novo vizinho';$('aCancel').hidden=true;$('aErr').textContent=''}
+function clearForm(){editId=null;apos=null;setTimeout(drawAmap);$('af').reset();$('aO').value=9;$('aCl').value=18;$('aDays').querySelectorAll('input').forEach(i=>i.checked=i.value!=='0');$('afT').textContent='Novo vizinho';aF=[];drawAF();$('aCancel').hidden=true;$('aErr').textContent=''}
 $('aCancel').onclick=clearForm;
 const sure=b=>{if(b.classList.contains('sure'))return true;const t=b.textContent;b.classList.add('sure');b.textContent='Certeza?';setTimeout(()=>{b.classList.remove('sure');b.textContent=t},3000);return false};
 $('adm').addEventListener('click',async e=>{const rm=e.target.closest('[data-rm]'),ed=e.target.closest('[data-ed]');
- if(ed){const x=SAMPLE.find(s=>s.id==ed.dataset.ed);editId=x.id;$('aName').value=x.n;$('aCat').value=x.c;$('aRua').value=casaNum(x.r)||'';$('aRh').textContent=x.r||'';$('aDesc').value=x.d;$('aKw').value=x.k||'';$('aTel').value=x.tel||'';$('aO').value=x.o;$('aCl').value=x.cl;$('aDays').querySelectorAll('input').forEach(i=>i.checked=x.days.includes(+i.value));apos=x.x!=null?[x.x,x.y]:null;drawAmap();$('aV').checked=!!x.v;$('aTop').checked=!!x.top;$('afT').textContent='Editando: '+x.n;$('aCancel').hidden=false;$('af').scrollIntoView({behavior:'smooth'});return}
+ if(ed){const x=SAMPLE.find(s=>s.id==ed.dataset.ed);editId=x.id;$('aName').value=x.n;$('aCat').value=x.c;$('aRua').value=casaNum(x.r)||'';$('aRh').textContent=x.r||'';$('aDesc').value=x.d;$('aKw').value=x.k||'';$('aTel').value=x.tel||'';$('aO').value=x.o;$('aCl').value=x.cl;$('aDays').querySelectorAll('input').forEach(i=>i.checked=x.days.includes(+i.value));apos=x.x!=null?[x.x,x.y]:null;drawAmap();$('aV').checked=!!x.v;$('aTop').checked=!!x.top;aF=(x.f||[]).map(galOk).filter(Boolean);drawAF();$('afT').textContent='Editando: '+x.n;$('aCancel').hidden=false;$('af').scrollIntoView({behavior:'smooth'});return}
  if(rm){e.stopPropagation();if(!sure(rm))return;const[t,id]=rm.dataset.rm.split(':');try{await admRpc('admin_apagar',{senha:ADM,tabela:t,aid:+id});toast('Tirado');await loadAll();renderAdm()}catch(_){toast('Não deu. Tenta de novo.')}}});
+document.addEventListener('click',e=>{const a=e.target.closest('.gal a');if(!a)return;e.preventDefault();const d=document.createElement('div');d.className='lbx';d.innerHTML=`<img alt="Foto" src="${a.getAttribute('href')}"><span aria-hidden="true">×</span>`;d.onclick=()=>d.remove();document.body.appendChild(d)});
+let aF=[];const aMax=()=>$('aTop').checked?8:3;
+function drawAF(){$('aFh').textContent=`(${aF.length} de ${aMax()}${$('aTop').checked?' · Destaque':' · Básico; Destaque libera 8'})`;
+ $('aFotos').innerHTML=aF.map((u,i)=>`<span class="t" style="background-image:url('${u}')"><button type="button" data-rf="${i}" aria-label="Tirar foto ${i+1}">×</button></span>`).join('')+(aF.length<aMax()?'<label aria-label="Adicionar fotos">+<input type="file" id="aFin" accept="image/*" multiple></label>':'');
+ const fi=$('aFin');if(fi)fi.addEventListener('change',async e=>{for(const f of [...e.target.files]){if(aF.length>=aMax())break;try{aF.push(await shrink(f))}catch(_){toast('Uma das fotos não abriu')}}drawAF()})}
+async function shrink(f){const url=URL.createObjectURL(f),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});const sc=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);return cv.toDataURL('image/jpeg',.72)}
+$('aFotos').addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(b){aF.splice(+b.dataset.rf,1);drawAF()}});
+$('aTop').addEventListener('change',()=>{if(aF.length>aMax()){aF=aF.slice(0,aMax());toast('Sem Destaque ficam só as 3 primeiras fotos')}drawAF()});
+drawAF();
 $('af').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();
  const days=[...$('aDays').querySelectorAll('input:checked')].map(i=>+i.value);const o=+v('aO'),cl=+v('aCl');
  const er=t=>{$('aErr').textContent=t};
  if(!v('aName'))return er('Coloca o nome.');if(!v('aDesc'))return er('Conta o que a pessoa vende ou faz.');
  if(!days.length)return er('Marca pelo menos um dia.');if(!(o>=0&&cl>o&&cl<=24))return er('Confere o horário: fecha tem que ser depois de abre.');
  const tel=v('aTel').replace(/\D/g,'');if(tel&&tel.length<10)return er('WhatsApp com DDD, ex.: 51 99999-9999.');
- try{await admRpc('admin_salvar',{senha:ADM,tabela:'vizinhos',d:{id:editId,nome:v('aName'),cat:$('aCat').value,descricao:v('aDesc'),rua:casaTxt('aRua'),kw:v('aKw'),whatsapp:tel,dias:days,abre:o,fecha:cl,verificado:$('aV').checked,destaque:$('aTop').checked,x:apos?apos[0]:null,y:apos?apos[1]:null}});
+ let fotos;try{toast(aF.some(u=>u.startsWith('data:'))?'Enviando as fotos...':'Salvando...');fotos=[];for(const u of aF.slice(0,aMax())){if(!u.startsWith('data:')){fotos.push(u);continue}const bl=await (await fetch(u)).blob();if(bl.size>1e6)throw 0;fotos.push(await upFoto(bl))}}catch(_){return er('Não deu pra enviar as fotos. Tenta de novo ou usa fotos menores.')}
+ try{await admRpc('admin_salvar',{senha:ADM,tabela:'vizinhos',d:{fotos,id:editId,nome:v('aName'),cat:$('aCat').value,descricao:v('aDesc'),rua:casaTxt('aRua'),kw:v('aKw'),whatsapp:tel,dias:days,abre:o,fecha:cl,verificado:$('aV').checked,destaque:$('aTop').checked,x:apos?apos[0]:null,y:apos?apos[1]:null}});
   toast(editId?'Vizinho atualizado':'Vizinho adicionado ao guia');clearForm();await loadAll();renderAdm()}catch(_){er('Não deu pra salvar. Tenta de novo.')}});
 $('avF').addEventListener('submit',async e=>{e.preventDefault();const t=$('avT').value.trim();if(!t)return $('avErr').textContent='Coloca o título do aviso.';
  try{await admRpc('admin_salvar',{senha:ADM,tabela:'avisos',d:{titulo:t,texto:$('avX').value.trim(),autor:$('avA').value.trim()}});$('avF').reset();$('avErr').textContent='';toast('Aviso publicado');await loadAll();renderAdm()}catch(_){$('avErr').textContent='Não deu pra publicar. Tenta de novo.'}});
@@ -674,9 +848,358 @@ function renderCondo(){const tels=CT.filter(c=>c.tipo!=='link'),links=CT.filter(
  $('linkList').innerHTML=links.length?rows(links,ctRow):'<p class="note">Nenhum link cadastrado ainda.</p>';
  const a=AV[0];$('avHome').innerHTML=a?`<button class="aviso" data-tab="condo" style="margin-bottom:10px"><span class="avi">📢</span><span><small>Aviso do condomínio · ${ago(Date.parse(a.created_at))}</small><b>${esc(a.titulo)}</b></span><span class="avm">Ver avisos</span></button>`:''}
 try{const t=localStorage.getItem('gvc-tel'),r=localStorage.getItem('gvc-rua');if(t)$('vTel').value=t;if(r){$('vR').value=casaNum(r)||'';$('vR').dispatchEvent(new Event('input'))}}catch(_){}
+let dPrompt=null;const isApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let instOff=false;try{instOff=localStorage.getItem('gvc-inst-off')==='1'}catch(_){}
+if(!isApp){$('instBtn2').hidden=false;if(!instOff)$('instSec').hidden=false}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dPrompt=e});
+addEventListener('appinstalled',()=>{$('instSec').hidden=true;$('instBtn2').hidden=true;toast('Pronto! O guia está na tela do celular')});
+function instHelp(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const steps=ios?`<li><span>Abre este link no <b>Safari</b> (o navegador da bússola).</span></li><li><span>Toca no botão <span class="ikey">Compartilhar ⬆️</span>, embaixo da tela (o quadradinho com a setinha).</span></li><li><span>Desce a lista e toca em <span class="ikey">Adicionar à Tela de Início ➕</span>.</span></li><li><span>Toca em <span class="ikey">Adicionar</span>. Pronto: o ícone verde da casinha aparece na tela.</span></li>`
+ :`<li><span>Toca nos <span class="ikey">⋮ três pontinhos</span>, em cima à direita do navegador.</span></li><li><span>Toca em <span class="ikey">Instalar app</span> ou <span class="ikey">Adicionar à tela inicial</span>.</span></li><li><span>Confirma em <span class="ikey">Instalar</span>. Pronto: o ícone verde da casinha aparece na tela.</span></li>`;
+ $('panel').innerHTML=`<div class="pb" style="padding-top:22px"><div style="display:flex;align-items:center;gap:12px"><img src="/icon-192.png" alt="" width="52" height="52" style="border-radius:14px"><div><h2 id="dName" style="font-size:20px">Colocar o guia na tela</h2><p class="note" style="margin:2px 0 0">${ios?'No iPhone':'No Android'}, leva 10 segundos.</p></div></div><ol class="isteps">${steps}</ol><button class="btn pri" id="closeD" type="button">Entendi</button></div>`;
+ $('sheet').hidden=false;$('closeD').onclick=closeD;$('closeD').focus()}
+async function doInstall(){if(dPrompt){dPrompt.prompt();try{const r=await dPrompt.userChoice;if(r.outcome==='accepted'){$('instSec').hidden=true}}catch(_){}dPrompt=null}else openIntro(true)}
+$('instBtn').onclick=doInstall;$('instBtn2').onclick=doInstall;
+$('instX').onclick=()=>{$('instSec').hidden=true;try{localStorage.setItem('gvc-inst-off','1')}catch(_){};toast('Dá pra instalar depois em Do condomínio')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const stepsHtml=ios=>ios?`<ol class="isteps"><li><span>Abre o guia no <b>Safari</b> (o navegador da bússola).</span></li><li><span>Toca em <span class="ikey">Compartilhar ⬆️</span>, embaixo da tela.</span></li><li><span>Desce e toca em <span class="ikey">Adicionar à Tela de Início ➕</span>.</span></li><li><span>Toca em <span class="ikey">Adicionar</span>. O ícone da casinha aparece na tela.</span></li></ol><div class="inote">📌 No iPhone, depois de instalar, <b>usa sempre pelo ícone</b>. Assim o "Já vendi" dos teus anúncios fica sempre à mão.</div>`
+ :`<ol class="isteps"><li><span>Toca em <span class="ikey">Instalar</span> aqui embaixo. Se não aparecer, toca nos <span class="ikey">⋮ três pontinhos</span> do navegador.</span></li><li><span>Escolhe <span class="ikey">Instalar app</span> ou <span class="ikey">Adicionar à tela inicial</span>.</span></li><li><span>Confirma. O ícone da casinha aparece na tela.</span></li></ol>`;
+let introOS=IOS;
+function introSlides(){const sl=[
+ `<div class="ihero"><img src="/icon-192.png" alt=""><h2>Bem-vindo ao Guia Viver Coometal</h2><p>O lugar dos vizinhos do condomínio pra <b>comprar, vender e achar quem presta serviço aqui dentro</b>. Grátis e sem cadastro.</p></div>`,
+ `<h2>O que tem no guia</h2><div class="ifeat"><i>🏷️</i><span><b>Desapega</b><small>Compra e venda entre vizinhos, com foto, preço e casa.</small></span></div><div class="ifeat"><i>🔧</i><span><b>Guia de serviços</b><small>Açaí, manicure, mecânico, eletricista... com horário e "Aberto agora".</small></span></div><div class="ifeat"><i>🗺️</i><span><b>Mapa do condomínio</b><small>As 446 casas, com quem vende o quê em cada uma.</small></span></div><div class="ifeat"><i>📢</i><span><b>Do condomínio</b><small>Avisos, telefones e links úteis da administração.</small></span></div>`,
+ `<h2>Como anunciar</h2><div class="ifeat"><i>➕</i><span><b>Toca em "Vender"</b><small>Põe a foto, o preço, o número da tua casa e o teu WhatsApp. Não precisa de cadastro.</small></span></div><div class="ifeat"><i>💬</i><span><b>Quem se interessar te chama</b><small>Direto no teu WhatsApp, com a mensagem pronta.</small></span></div><div class="ifeat"><i>✅</i><span><b>Vendeu? Toca em "Já vendi"</b><small>O anúncio fica 15 dias no ar e sai sozinho depois.</small></span></div><div class="ifeat"><i>🔧</i><span><b>Presta serviço?</b><small>Toca em "Anunciar serviço" pra entrar no guia e no mapa.</small></span></div>`,
+ `<h2>Compra segura</h2><div class="ifeat"><i>🛡️</i><span><b>Vizinho verificado</b><small>O selo quer dizer que a Administração confirmou que a pessoa mora aqui.</small></span></div><div class="ifeat"><i>👀</i><span><b>Vê antes de pagar</b><small>Combina de ver o produto e não manda dinheiro adiantado.</small></span></div><div class="ifeat"><i>🚩</i><span><b>Viu algo estranho?</b><small>Avisa a Administração pelo WhatsApp, que o anúncio é tirado.</small></span></div><div class="ifeat"><i>🤝</i><span><b>O guia não participa das vendas</b><small>Tudo é combinado direto entre os vizinhos.</small></span></div>`];
+ if(!isApp)sl.push(`<h2>Coloca na tela do celular</h2><p>Abre com um toque, igual a um aplicativo.</p><div class="itabs" role="group" aria-label="Tipo de celular"><button type="button" data-os="a" aria-pressed="${!introOS}">Android</button><button type="button" data-os="i" aria-pressed="${introOS}">iPhone</button></div>${stepsHtml(introOS)}${!introOS&&dPrompt?'<button class="btn wa" type="button" id="iInst">📲 Instalar agora</button>':''}`);
+ return sl}
+let introI=0,introOnly=false;
+function drawIntro(){const sl=introSlides(),last=sl.length-1;introI=Math.min(introI,last);
+ $('panel').innerHTML=`<div class="pb intro"><div class="ibody">${sl[introI]}</div>${introOnly?'':`<div class="idots">${sl.map((_,k)=>`<span class="${k===introI?'on':''}"></span>`).join('')}</div>`}<div class="iacts">${introI>0&&!introOnly?'<button class="btn gh" type="button" id="iPrev">Voltar</button>':''}<button class="btn pri" type="button" id="iNext">${introI<last?'Próximo':'Começar a usar'}</button></div>${introI<last&&!introOnly?'<button class="iskip" type="button" id="iSkip">Pular apresentação</button>':''}${introI===last&&!introOnly?`<a class="rep" href="${supLink(SUP_MSG)}" target="_blank" rel="noopener">💬 Ficou com dúvida? Fala com a Administração</a>`:''}</div>`;
+ $('sheet').hidden=false;
+ $('iNext').onclick=()=>{if(introI<last){introI++;drawIntro()}else closeD()};
+ if($('iPrev'))$('iPrev').onclick=()=>{introI--;drawIntro()};
+ if($('iSkip'))$('iSkip').onclick=closeD;
+ if($('iInst'))$('iInst').onclick=()=>{closeD();doInstall()};
+ $('panel').querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{introOS=b.dataset.os==='i';drawIntro()});
+ $('panel').scrollTop=0;$('iNext').focus()}
+function openIntro(onlyInstall){introOnly=!!onlyInstall&&!isApp;introI=introOnly?99:0;drawIntro();try{localStorage.setItem('gvc-intro-ok','1')}catch(_){}}
+$('howBtn').onclick=()=>openIntro(false);
+{let seen=false;try{seen=localStorage.getItem('gvc-intro-ok')==='1'}catch(_){}if(!seen&&!/^#[cp]=/.test(location.hash))setTimeout(()=>openIntro(false),700)}
+
 render();renderCondo();loadAll();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&loaded)loadAll()});
+
+/* ===================== CATÁLOGO DIGITAL ===================== */
+const brl=p=>'R$ '+Number(p||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pNum=s=>{s=String(s??'').replace(/[^\d,.-]/g,'').trim();if(!s)return null;if(s.includes(',')){s=s.replace(/\./g,'').replace(',','.')}const n=+s;return isFinite(n)&&n>=0?Math.round(n*100)/100:NaN};
+const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(_){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const MODELOS={
+ lanche:{e:'🍔',n:'Lanches, açaí e doces',d:'Tamanhos e adicionais em cada item',cfg:{modelo:'lanche',usa_opcoes:true,usa_estoque:false,mostra_preco:true,entrega:true,retirada:true}},
+ mercado:{e:'🛒',n:'Mercadinho e lojinha',d:'Muitos produtos, Disponível/Esgotado',cfg:{modelo:'mercado',usa_opcoes:false,usa_estoque:false,mostra_preco:true,entrega:true,retirada:true}},
+ servico:{e:'💇',n:'Serviços',d:'Manicure, conserto, aulas... preço ou "a combinar"',cfg:{modelo:'servico',usa_opcoes:false,usa_estoque:false,mostra_preco:true,entrega:false,retirada:false}}};
+const catEmoji=c=>({lanche:'🍔',mercado:'🛒',servico:'💇'}[c&&c.modelo]||'📦');
+const ogTipo={um:'Escolhe 1 (obrigatório)',um_opc:'Escolhe 1 (se quiser)',varios:'Pode escolher vários'};
+
+/* ---------- lado do CLIENTE ---------- */
+let CV=null,CART=lsGet('gvc-cart',{});
+const saveCart=()=>lsSet('gvc-cart',CART);
+const cartOf=id=>CART[id]||(CART[id]=[]);
+const mapI=i=>({id:i.id,cat:i.categoria||'Produtos',n:i.nome,d:i.descricao||'',p:i.preco==null?null:+i.preco,img:safeImg(i.foto),ok:!!i.disponivel,ult:!!i.ultimas,op:Array.isArray(i.opcoes)?i.opcoes:[]});
+const minPrice=it=>{if(it.p==null&&!it.op.length)return null;let p=it.p||0,var_=false;for(const g of it.op){const ps=(g.o||[]).map(o=>+o.p||0);if(!ps.length)continue;if(new Set(ps).size>1)var_=true;if(g.t==='um')p+=Math.min(...ps)}return{p,from:var_}};
+const priceTxt=(it,cfg)=>{if(!cfg.mostra_preco)return'Consulte';const m=minPrice(it);if(!m)return'A combinar';return(m.from?'a partir de ':'')+brl(m.p)};
+const cartCount=id=>(CART[id]||[]).reduce((s,l)=>s+l.q,0);
+const cartSum=id=>(CART[id]||[]).reduce((s,l)=>s+(l.u==null?0:l.u*l.q),0);
+const thumb=(img,cls,cfg)=>`<span class="${cls}" ${img?`style="background-image:url('${img}')"`:''}>${img?'':catEmoji(cfg)}</span>`;
+
+async function openCatalog(id){
+ const x=SAMPLE.find(s=>s.id===id),cfg=CATV[id];if(!x||!cfg){toast('Catálogo não encontrado');return}
+ $('panel').innerHTML=`<div class="cvh"><button class="cvb" data-cv="close" aria-label="Fechar">×</button><div><h2>${esc(x.n)}</h2><small>Carregando o catálogo...</small></div></div>`;
+ $('sheet').hidden=false;
+ let it;try{it=await api('cat_itens_pub?select=*&vizinho_id=eq.'+id+'&order=ordem.asc,id.asc')}catch(_){toast('Sem conexão. Tenta de novo.');return}
+ CV={x,cfg,itens:it.map(mapI),f:null,q:''};
+ CART[id]=(CART[id]||[]).filter(l=>CV.itens.some(i=>i.id===l.iid&&i.ok));saveCart();
+ drawCat();$('panel').scrollTop=0;
+}
+function cvHead(sub,back){const x=CV.x;return `<div class="cvh"><button class="cvb" data-cv="${back||'perfil'}" aria-label="Voltar">‹</button><div><h2 id="dName">${esc(x.n)}</h2><small>${sub}</small></div><button class="cvb" data-cv="close" aria-label="Fechar">×</button></div>`}
+function cvFoot(){const id=CV.x.id,n=cartCount(id);if(!n)return'';const s=cartSum(id),serv=CV.cfg.modelo==='servico';
+ return `<div class="cvfoot"><button class="btn pri" data-cv="cart"><span>🛒 Ver ${serv?'pedido':'pedido'} (${n})</span><span>${CV.cfg.mostra_preco&&s?brl(s):''}</span></button></div>`}
+function drawCat(){
+ const {x,cfg,itens}=CV,st=status(x),q=norm(CV.q||'');
+ const cats=[...new Set(itens.map(i=>i.cat))];
+ const vis=itens.filter(i=>(!CV.f||i.cat===CV.f)&&(!q||norm(i.n+' '+i.d+' '+i.cat).includes(q)));
+ const inCart=iid=>(CART[x.id]||[]).filter(l=>l.iid===iid).reduce((s,l)=>s+l.q,0);
+ const card=i=>{const n=inCart(i.id),simple=!i.op.length;
+  const ctl=!i.ok?'':simple&&n?`<span class="stp"><button data-cv="dec" data-i="${i.id}" aria-label="Tirar um">−</button><b>${n}</b><button data-cv="inc" data-i="${i.id}" aria-label="Pôr mais um">+</button></span>`:`<button class="add" data-cv="${simple?'inc':'opt'}" data-i="${i.id}" aria-label="Adicionar ${esc(i.n)}">+</button>`;
+  return `<div class="ci${i.ok?'':' off'}" ${i.ok?`data-cv="opt" data-i="${i.id}" role="button" tabindex="0"`:''}>${thumb(i.img,'th',cfg)}<span><b>${esc(i.n)}${!i.ok?'<span class="tag es">Esgotado</span>':i.ult?'<span class="tag ul">Últimas unidades</span>':''}</b>${i.d?`<span class="d">${esc(i.d)}</span>`:''}<span class="pr">${priceTxt(i,cfg)}</span></span>${ctl}</div>`};
+ const secs=(CV.f?[CV.f]:cats).map(c=>{const l=vis.filter(i=>i.cat===c);return l.length?`<div class="cvsec"><h3>${esc(c)}</h3><div class="cvl">${l.map(card).join('')}</div></div>`:''}).join('');
+ const info=[cfg.entrega?`🛵 Entrega${+cfg.taxa?' '+brl(cfg.taxa):' grátis'}`:'',cfg.retirada?'🏠 Retirada na casa':'',esc(x.r||'')].filter(Boolean);
+ $('panel').innerHTML=cvHead(`📒 Catálogo · ${itens.length} ${itens.length===1?'item':'itens'}`)+`<div class="cvwrap">
+  ${!st.open?`<div class="cvwarn">⏰ ${esc(st.t)}. Podes mandar o pedido, ele vê quando abrir.</div>`:''}
+  ${cfg.aviso?`<div class="cvwarn" style="background:var(--pri2)">📣 ${esc(cfg.aviso)}</div>`:''}
+  ${info.length?`<div class="cvinfo">${info.map(t=>`<span>${t}</span>`).join('')}</div>`:''}
+  ${itens.length>8?`<input class="cvq" id="cvQ" type="search" placeholder="Procurar no catálogo" value="${esc(CV.q||'')}" aria-label="Procurar no catálogo">`:''}
+  ${cats.length>1?`<div class="cvcats"><button data-cv="f" data-c="" aria-pressed="${!CV.f}">Tudo</button>${cats.map(c=>`<button data-cv="f" data-c="${esc(c)}" aria-pressed="${CV.f===c}">${esc(c)}</button>`).join('')}</div>`:''}
+  ${secs||`<p class="note" style="text-align:center;padding:20px 0">${itens.length?'Nada encontrado.':'Este catálogo ainda está sendo montado. Chama no WhatsApp!'}</p>`}
+ </div>`+cvFoot();
+ const qi=$('cvQ');if(qi)qi.oninput=()=>{CV.q=qi.value;const pos=qi.selectionStart;drawCat();const n=$('cvQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}
+}
+function addLine(it,ops,q,obs,u){const id=CV.x.id,k=it.id+'|'+JSON.stringify(ops)+'|'+(obs||'');const c=cartOf(id),l=c.find(l=>l.k===k);
+ if(l)l.q+=q;else c.push({k,iid:it.id,n:it.n,ops,obs:obs||'',u,q});saveCart()}
+let OPT=null;
+function drawOpt(it){const cfg=CV.cfg;OPT={it,sel:it.op.map(()=>[]),q:1,obs:''};
+ const groups=it.op.map((g,gi)=>`<div class="og"><div class="hd"><b>${esc(g.n||'Opções')}</b><span class="rq${g.t==='um'?' need':''}" id="rq${gi}">${g.t==='um'?'Obrigatório':g.t==='varios'?'Escolhe quantos quiser':'Se quiser'}</span></div>
+  ${(g.o||[]).map((o,oi)=>`<label class="opt"><input type="${g.t==='varios'?'checkbox':'radio'}" name="og${gi}" data-g="${gi}" data-o="${oi}"><span>${esc(o.n)}</span>${cfg.mostra_preco&&+o.p?`<small>${g.t==='um'&&!it.p?'':'+ '}${brl(o.p)}</small>`:''}</label>`).join('')}</div>`).join('');
+ $('panel').innerHTML=cvHead('Montar o item','cat')+`<div class="cvwrap">
+  ${it.img?`<div class="cbig" style="background-image:url('${it.img}')"></div>`:''}
+  <div><h2 style="font-size:20px;font-weight:800">${esc(it.n)}</h2>${it.d?`<p style="margin:6px 0 0">${esc(it.d)}</p>`:''}<p style="margin:6px 0 0;font-weight:800;color:var(--pri)">${priceTxt(it,cfg)}</p></div>
+  ${groups}
+  <label class="f" for="cvObs">Alguma observação? <span class="note" style="font-weight:500">(opcional)</span><textarea id="cvObs" maxlength="140" placeholder="Ex.: sem cebola, bem gelado..." style="min-height:60px"></textarea></label>
+  <div style="display:flex;justify-content:center"><span class="stp"><button data-cv="oq" data-d="-1" aria-label="Menos">−</button><b id="oQ">1</b><button data-cv="oq" data-d="1" aria-label="Mais">+</button></span></div>
+ </div><div class="cvfoot"><button class="btn pri" data-cv="oadd" id="oAdd"></button></div>`;
+ $('panel').scrollTop=0;
+ $('panel').querySelectorAll('.opt input').forEach(inp=>inp.addEventListener('click',e=>{const gi=+inp.dataset.g,oi=+inp.dataset.o,g=it.op[gi];
+  if(g.t==='varios'){OPT.sel[gi]=[...$('panel').querySelectorAll(`input[name="og${gi}"]:checked`)].map(x=>+x.dataset.o)}
+  else if(g.t==='um_opc'&&OPT.sel[gi][0]===oi){inp.checked=false;OPT.sel[gi]=[]}else OPT.sel[gi]=[oi];optTot()}));
+ $('cvObs').oninput=e=>{OPT.obs=e.target.value};optTot()}
+function optUnit(){const {it,sel}=OPT;if(!CV.cfg.mostra_preco)return null;let p=it.p,any=it.p!=null;sel.forEach((s,gi)=>s.forEach(oi=>{const v=+(it.op[gi].o[oi]||{}).p||0;if(v||it.op[gi].t==='um'){p=(p||0)+v;any=true}}));return any?p:null}
+function optMissing(){return OPT.it.op.map((g,gi)=>g.t==='um'&&!OPT.sel[gi].length?gi:-1).filter(i=>i>=0)}
+function optTot(){const u=optUnit(),miss=optMissing();$('oQ').textContent=OPT.q;
+ OPT.it.op.forEach((g,gi)=>{const r=$('rq'+gi);if(r&&g.t==='um')r.className='rq'+(OPT.sel[gi].length?'':' need')});
+ $('oAdd').innerHTML=miss.length?`<span>Escolhe: ${esc(OPT.it.op[miss[0]].n||'opção')}</span><span></span>`:`<span>Adicionar ${OPT.q>1?OPT.q+' ':''}ao pedido</span><span>${u!=null?brl(u*OPT.q):''}</span>`}
+function drawCart(){const {x,cfg}=CV,c=CART[x.id]||[],serv=cfg.modelo==='servico';
+ if(!c.length){drawCat();return}
+ const sub=cartSum(x.id),hasNull=c.some(l=>l.u==null);
+ const modos=serv?[]:[cfg.entrega&&'entrega',cfg.retirada&&'retirada'].filter(Boolean);
+ const me=lsGet('gvc-eu',{});CV.modo=CV.modo&&modos.includes(CV.modo)?CV.modo:modos[0]||null;
+ const taxa=CV.modo==='entrega'?+cfg.taxa||0:0;
+ $('panel').innerHTML=cvHead('Teu pedido','cat')+`<div class="cvwrap">
+  <div class="cvl">${c.map((l,li)=>`<div class="cl"><span><b>${esc(l.n)}</b>${l.ops.length?`<small>${esc(l.ops.join(', '))}</small>`:''}${l.obs?`<small>Obs.: ${esc(l.obs)}</small>`:''}<span class="pr">${l.u==null?'A combinar':brl(l.u*l.q)}</span></span><span class="stp"><button data-cv="ldec" data-l="${li}" aria-label="Tirar um">−</button><b>${l.q}</b><button data-cv="linc" data-l="${li}" aria-label="Pôr mais um">+</button></span></div>`).join('')}</div>
+  <button class="btn gh" data-cv="cat">+ Adicionar mais coisas</button>
+  ${modos.length?`<div class="og"><div class="hd"><b>Como tu quer receber?</b></div>${modos.map(m=>`<label class="opt"><input type="radio" name="cvModo" value="${m}" ${CV.modo===m?'checked':''}><span>${m==='entrega'?'🛵 Entrega na minha casa':'🏠 Vou buscar'}</span>${m==='entrega'?`<small>${+cfg.taxa?brl(cfg.taxa):'grátis'}</small>`:''}</label>`).join('')}</div>`:''}
+  <div class="two" style="grid-template-columns:minmax(0,1fr) 120px"><label class="f" for="cvNome">Teu nome<input id="cvNome" autocomplete="given-name" value="${esc(me.nome||'')}" placeholder="Ex.: Ana"></label><label class="f" for="cvCasa">Tua casa<input id="cvCasa" type="number" inputmode="numeric" min="1" max="446" value="${esc(me.casa||'')}" placeholder="Nº"></label></div>
+  <small class="note" id="cvCasaH" style="margin-top:-6px;color:var(--pri);font-weight:700"></small>
+  ${serv?'':`<div class="og"><div class="hd"><b>Pagamento</b></div>${['Pix','Dinheiro','Cartão'].map(p=>`<label class="opt"><input type="radio" name="cvPg" value="${p}" ${me.pg===p?'checked':''}><span>${p}</span></label>`).join('')}</div>`}
+  <label class="f" for="cvObs2">Observação <span class="note" style="font-weight:500">(opcional)</span><textarea id="cvObs2" maxlength="200" style="min-height:60px" placeholder="${serv?'Ex.: melhor dia e horário pra ti':'Ex.: troco pra R$ 50'}"></textarea></label>
+  ${cfg.mostra_preco?`<div class="tot"><div><span>Itens</span><span>${brl(sub)}</span></div>${CV.modo==='entrega'?`<div><span>Entrega</span><span>${taxa?brl(taxa):'grátis'}</span></div>`:''}<div class="big"><span>Total</span><span>${brl(sub+taxa)}</span></div>${hasNull?'<small class="note">+ itens com valor a combinar</small>':''}</div>`:''}
+  ${x.tel?'':'<p class="err">Este comércio ainda não tem WhatsApp no guia.</p>'}
+  <p class="err" id="cvErr" role="alert"></p>
+ </div><div class="cvfoot"><button class="btn wa" data-cv="send" ${x.tel?'':'disabled'} style="justify-content:center">${WA}Mandar ${serv?'pedido de orçamento':'pedido'} no WhatsApp</button></div>`;
+ $('panel').scrollTop=0;
+ const ch=()=>{const n=+$('cvCasa').value,h=HS[n];$('cvCasaH').textContent=h?h.rua:''};$('cvCasa').oninput=ch;ch();
+ $('panel').querySelectorAll('input[name=cvModo]').forEach(r=>r.onchange=()=>{CV.modo=r.value;const nm=$('cvNome').value,cs=$('cvCasa').value;drawCart();$('cvNome').value=nm;$('cvCasa').value=cs;ch()});
+}
+function sendOrder(){const {x,cfg}=CV,c=CART[x.id]||[],serv=cfg.modelo==='servico';
+ const nome=$('cvNome').value.trim(),casa=+$('cvCasa').value,h=HS[casa],pg=($('panel').querySelector('input[name=cvPg]:checked')||{}).value||'',obs=$('cvObs2').value.trim();
+ const er=t=>{$('cvErr').textContent=t;$('cvErr').scrollIntoView({block:'center'})};
+ if(!nome)return er('Coloca teu nome.');if(!h)return er('Coloca o número da tua casa (1 a 446).');
+ lsSet('gvc-eu',{nome,casa,pg});
+ const taxa=CV.modo==='entrega'?+cfg.taxa||0:0,sub=cartSum(x.id),mp=cfg.mostra_preco;
+ const L=c.map(l=>`${l.q}x ${l.n}${l.ops.length?'\n   ↳ '+l.ops.join(', '):''}${l.obs?'\n   ↳ Obs.: '+l.obs:''}${mp?'\n   '+(l.u==null?'a combinar':brl(l.u*l.q)):''}`).join('\n');
+ let t=`Oi! ${serv?'Quero um orçamento':'Pedido'} pelo Guia Viver Coometal 📒\n\n${L}`;
+ if(mp)t+=`\n\nItens: ${brl(sub)}`+(CV.modo==='entrega'?`\nEntrega: ${taxa?brl(taxa):'grátis'}`:'')+`\n*Total: ${brl(sub+taxa)}*`+(c.some(l=>l.u==null)?' (+ itens a combinar)':'');
+ t+=`\n\n👤 ${nome} · Casa ${casa} · ${h.rua}`;
+ if(CV.modo)t+=`\n${CV.modo==='entrega'?'🛵 Entregar na minha casa':'🏠 Vou buscar'}`;
+ if(pg)t+=`\n💳 Pagamento: ${pg}`;if(obs)t+=`\n📝 ${obs}`;
+ const tel=(x.tel||'').replace(/\D/g,'');window.open('https://wa.me/55'+tel+'?text='+encodeURIComponent(t),'_blank','noopener');
+ CART[x.id]=[];saveCart();
+ $('panel').innerHTML=cvHead('Pedido enviado','cat')+`<div class="cvwrap" style="text-align:center;padding:28px 18px"><div style="font-size:54px">✅</div><h2 style="font-size:20px;font-weight:800">Pronto, ${esc(nome)}!</h2><p>O WhatsApp abriu com teu pedido escrito. <b>Toca em enviar lá</b> pra ${esc(x.n)} receber.</p><button class="btn gh" data-cv="cat" style="width:100%">Voltar ao catálogo</button></div>`}
+
+$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!b||!CV&&b.dataset.cv!=='close')return;const a=b.dataset.cv;
+ if(b.matches('.ci')&&e.target.closest('button,input'))return;
+ const it=b.dataset.i?CV.itens.find(i=>i.id===+b.dataset.i):null;
+ if(a==='close'){closeD();return}
+ if(a==='perfil'){openDetail(CV.x.id);return}
+ if(a==='cat'){drawCat();$('panel').scrollTop=0;return}
+ if(a==='cart'){drawCart();return}
+ if(a==='f'){CV.f=b.dataset.c||null;drawCat();return}
+ if(a==='opt'&&it){if(!it.op.length){addLine(it,[],1,'',CV.cfg.mostra_preco?it.p:null);toast('Adicionado: '+it.n);drawCat();return}drawOpt(it);return}
+ if(a==='inc'&&it){addLine(it,[],1,'',CV.cfg.mostra_preco?it.p:null);if(cartCount(CV.x.id)===1)toast('Adicionado: '+it.n);const s=$('panel').scrollTop;drawCat();$('panel').scrollTop=s;return}
+ if(a==='dec'&&it){const c=cartOf(CV.x.id),l=c.find(l=>l.iid===it.id&&!l.ops.length&&!l.obs);if(l){l.q--;if(l.q<=0)c.splice(c.indexOf(l),1);saveCart()}const s=$('panel').scrollTop;drawCat();$('panel').scrollTop=s;return}
+ if(a==='oq'){OPT.q=Math.max(1,Math.min(50,OPT.q+(+b.dataset.d)));optTot();return}
+ if(a==='oadd'){const miss=optMissing();if(miss.length){toast('Escolhe '+(OPT.it.op[miss[0]].n||'uma opção'));return}
+  const ops=[];OPT.sel.forEach((s,gi)=>s.forEach(oi=>ops.push(OPT.it.op[gi].o[oi].n)));addLine(OPT.it,ops,OPT.q,OPT.obs.trim(),optUnit());toast('Adicionado ao pedido');drawCat();$('panel').scrollTop=0;return}
+ if(a==='linc'||a==='ldec'){const c=cartOf(CV.x.id),l=c[+b.dataset.l];if(l){l.q+=a==='linc'?1:-1;if(l.q<=0)c.splice(+b.dataset.l,1);saveCart()}const nm=$('cvNome').value,cs=$('cvCasa').value,s=$('panel').scrollTop;drawCart();if($('cvNome')){$('cvNome').value=nm;$('cvCasa').value=cs;$('cvCasa').oninput();$('panel').scrollTop=s}return}
+ if(a==='send'){sendOrder();return}
+});
+$('panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ci[data-cv]'))e.target.click()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-catopen]');if(b){e.preventDefault();openCatalog(+b.dataset.catopen)}});
+
+/* ---------- PAINEL DO COMERCIANTE ---------- */
+let P=null,PQ='';
+const myPainel=()=>lsGet('gvc-painel',null);
+async function loadPainel(){const s=myPainel();if(!s){$('pBody').innerHTML='<p class="note">Abre o link do painel que a Administração te mandou.</p>';return}
+ $('pBody').innerHTML='<p class="note">Carregando teu catálogo...</p>';
+ let r;try{r=await rpc('cat_painel',{vid:s.vid,tk:s.tk})}catch(_){$('pBody').innerHTML='<p class="err">Sem conexão. Tenta de novo daqui a pouco.</p><button class="btn gh" id="pRetry" style="width:100%">Tentar de novo</button>';$('pRetry').onclick=loadPainel;return}
+ if(!r){lsSet('gvc-painel',null);$('myCatBtn').hidden=true;$('pBody').innerHTML=`<h1>Meu catálogo</h1><p class="err" style="margin-top:10px">Este link não funciona mais (o catálogo foi desligado ou o link foi trocado).</p><a class="btn gh" target="_blank" rel="noopener" href="${esc(supLink('Oi! O link do painel do meu catálogo não está funcionando.'))}" style="width:100%;margin-top:10px">💬 Falar com a Administração</a>`;return}
+ P={vid:s.vid,tk:s.tk,nome:r.nome,cfg:r.cfg,itens:r.itens||[]};renderPainel()}
+const pRpc=async(fn,b)=>{const r=await rpc(fn,Object.assign({vid:P.vid,tk:P.tk},b));if(r===null||r===false)throw new Error('negado');return r};
+function renderPainel(){const c=P.cfg,it=P.itens,q=norm(PQ);
+ const esg=it.filter(i=>!i.disponivel||(c.usa_estoque&&i.qtd===0)).length;
+ const vis=it.filter(i=>!q||norm(i.nome+' '+i.categoria).includes(q));
+ const cats=[...new Set(vis.map(i=>i.categoria))];
+ const row=i=>{const out=!i.disponivel||(c.usa_estoque&&i.qtd===0);return `<div class="pi${i.oculto?' oc':''}">${thumb(safeImg(i.foto),'th',c)}<span><b>${esc(i.nome)}${i.oculto?'<span class="tag oc">oculto</span>':''}</b><small>${i.preco==null?'A combinar':brl(i.preco)}${(i.opcoes||[]).length?' · com opções':''}${out?' · <b style="color:var(--red);display:inline">esgotado</b>':''}</small></span>
+  <span class="ctl">${c.usa_estoque&&i.qtd!=null?`<span class="stp"><button data-pv="q" data-d="-1" data-i="${i.id}" aria-label="Tirar 1">−</button><b>${i.qtd}</b><button data-pv="q" data-d="1" data-i="${i.id}" aria-label="Pôr 1">+</button></span>`:''}<button class="sw" data-pv="disp" data-i="${i.id}" aria-pressed="${!!i.disponivel}" aria-label="${esc(i.nome)}: ${i.disponivel?'disponível':'esgotado'}" title="Disponível / Esgotado"></button><button class="mini" data-pv="ed" data-i="${i.id}">Editar</button></span></div>`};
+ const tg=(k,t,d)=>`<div class="tg"><span>${t}<small>${d}</small></span><button type="button" class="sw" data-pv="tg" data-k="${k}" aria-pressed="${!!c[k]}" aria-label="${t}"></button></div>`;
+ const first=!it.length&&!lsGet('gvc-pmod-'+P.vid,false);
+ $('pBody').innerHTML=`<h1>Meu catálogo</h1><p class="note" style="margin:0 0 12px">${esc(P.nome||'')} · só tu tens este link, não passa pra ninguém.</p>
+ <div style="display:grid;gap:12px">
+ ${first?`<div class="form"><h2 style="font-size:18px;font-weight:800">Primeiro: que tipo de comércio tu é?</h2><p class="note" style="margin:0">Isso só arruma os ajustes iniciais. Dá pra mudar depois.</p><div class="pmod">${Object.entries(MODELOS).map(([k,m])=>`<button type="button" data-pv="mod" data-k="${k}" aria-pressed="${c.modelo===k}"><span>${m.e}</span><span>${m.n}<small>${m.d}</small></span></button>`).join('')}</div></div>`:''}
+ <div class="ptop"><button class="btn pri" data-pv="new">+ Adicionar ${c.modelo==='servico'?'serviço':'produto'}</button><button class="btn gh" data-pv="see">👁 Ver como o cliente vê</button></div>
+ <div class="ptop"><button class="btn gh" data-pv="share">🔗 Copiar link pra divulgar</button><button class="btn gh" data-pv="poster">🖨️ Cartaz com QR Code</button></div>
+ <details class="form" ${first?'':''}><summary>⚙️ Ajustes do catálogo</summary>
+  <div class="f" style="margin-top:8px">Tipo de comércio<div class="chk">${Object.entries(MODELOS).map(([k,m])=>`<label><input type="radio" name="pMod" value="${k}" ${c.modelo===k?'checked':''}><span>${m.e} ${m.n}</span></label>`).join('')}</div></div>
+  <div>${tg('usa_opcoes','Opções nos itens','Tamanhos, adicionais, sabores (ex.: açaí 300/500 ml)')}${tg('usa_estoque','Controlar quantidade','Tu informa quantos tem; no zero vira Esgotado sozinho')}${tg('mostra_preco','Mostrar preços','Desligado: aparece "Consulte"')}${c.modelo==='servico'?'':tg('entrega','Faço entrega','Dentro do condomínio')+tg('retirada','Cliente pode buscar','Retirada na tua casa')}</div>
+  ${c.modelo==='servico'||!c.entrega?'':`<label class="f" for="pTaxa">Taxa de entrega <span class="note" style="font-weight:500">(0 = grátis)</span><input id="pTaxa" inputmode="decimal" value="${(+c.taxa||0).toLocaleString('pt-BR',{minimumFractionDigits:2})}"></label>`}
+  <label class="f" for="pAviso">Recado no topo do catálogo <span class="note" style="font-weight:500">(opcional)</span><input id="pAviso" maxlength="200" value="${esc(c.aviso||'')}" placeholder="Ex.: Pedido mínimo R$ 15 · Promoção: Coca 2L R$ 10"></label>
+  <button class="btn pri" type="button" data-pv="savecfg">Salvar ajustes</button>
+ </details>
+ <div class="sh" style="margin:4px 0 0"><h2 style="font-size:18px;font-weight:800">Itens (${it.length})</h2>${esg?`<button class="mini" data-pv="repor">↺ Repor tudo (${esg} esgotado${esg>1?'s':''})</button>`:''}</div>
+ ${it.length>8?`<input class="cvq" id="pQ" type="search" placeholder="Procurar item" value="${esc(PQ)}" aria-label="Procurar item">`:''}
+ ${it.length?cats.map(ct=>`<div class="cvsec"><h3>${esc(ct)}</h3><div class="cvl">${vis.filter(i=>i.categoria===ct).map(row).join('')}</div></div>`).join('')||'<p class="note">Nada encontrado.</p>':`<p class="note" style="text-align:center;padding:16px 0">Ainda não tem nenhum item. Toca em <b>+ Adicionar</b> pra começar.</p>`}
+ <p class="note" style="text-align:center">O interruptor verde é <b>Disponível</b>. Desliga quando acabar, liga quando chegar.</p>
+ </div>`;
+ const pq=$('pQ');if(pq)pq.oninput=()=>{PQ=pq.value;const s=pq.selectionStart;renderPainel();const n=$('pQ');n.focus();try{n.setSelectionRange(s,s)}catch(_){}}
+}
+async function pSaveCfg(d,msg){try{await pRpc('cat_cfg',{d});Object.assign(P.cfg,d);if(CATV[P.vid])Object.assign(CATV[P.vid],d);toast(msg||'Salvo');renderPainel()}catch(_){toast('Não deu pra salvar. Tenta de novo.')}}
+$('pBody').addEventListener('click',async e=>{const b=e.target.closest('[data-pv]');if(!b||!P)return;const a=b.dataset.pv,it=b.dataset.i?P.itens.find(i=>i.id===+b.dataset.i):null;
+ if(a==='mod'){lsSet('gvc-pmod-'+P.vid,true);const m=MODELOS[b.dataset.k];await pSaveCfg(m.cfg,'Pronto! Agora adiciona teus '+(b.dataset.k==='servico'?'serviços':'produtos'));return}
+ if(a==='tg'){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
+ if(a==='savecfg'){const d={};$('pBody').querySelectorAll('[data-pv=tg]').forEach(t=>d[t.dataset.k]=t.getAttribute('aria-pressed')==='true');
+  const m=($('pBody').querySelector('input[name=pMod]:checked')||{}).value;if(m)d.modelo=m;if(m==='servico'){d.entrega=false;d.retirada=false}
+  if($('pTaxa')){const t=pNum($('pTaxa').value);if(Number.isNaN(t)||t>=1000){toast('Confere a taxa de entrega');return}d.taxa=t||0}
+  d.aviso=$('pAviso').value.trim();lsSet('gvc-pmod-'+P.vid,true);await pSaveCfg(d,'Ajustes salvos');return}
+ if(a==='poster'){openPoster(P.vid,P.nome);return}
+ if(a==='new'){drawItemForm(null);return}
+ if(a==='ed'&&it){drawItemForm(it);return}
+ if(a==='see'){if(!CATV[P.vid])CATV[P.vid]=P.cfg;if(!SAMPLE.some(s=>s.id===P.vid)){toast('Atualiza a página e tenta de novo');return}openCatalog(P.vid);return}
+ if(a==='share'){const u=location.origin+'/#c='+P.vid;try{await navigator.clipboard.writeText(`📒 Catálogo de ${P.nome} no Guia Viver Coometal: faz teu pedido por aqui 👉 ${u}`);toast('Link copiado! Cola no grupo ou no status')}catch(_){prompt('Copia o link:',u)}return}
+ if(a==='disp'&&it){const v=!it.disponivel;b.setAttribute('aria-pressed',v);try{await pRpc('cat_disp',{iid:it.id,disp:v});it.disponivel=v;if(v&&P.cfg.usa_estoque&&it.qtd===0){it.qtd=null;await pRpc('cat_item',{d:Object.assign({},it,{qtd:null})})}toast(v?it.nome+': disponível':it.nome+': esgotado');renderPainel()}catch(_){b.setAttribute('aria-pressed',!v);toast('Não deu. Tenta de novo.')}return}
+ if(a==='q'&&it){try{const q=await rpc('cat_qtd',{vid:P.vid,tk:P.tk,iid:it.id,delta:+b.dataset.d});if(q==null)throw 0;it.qtd=q;renderPainel()}catch(_){toast('Não deu. Tenta de novo.')}return}
+ if(a==='repor'){if(!sure(b))return;try{await pRpc('cat_repor',{});P.itens.forEach(i=>i.disponivel=true);toast('Tudo disponível de novo');renderPainel()}catch(_){toast('Não deu. Tenta de novo.')}return}
+});
+
+/* formulário de item (abre na janela de baixo) */
+let IF=null;
+function drawItemForm(it){const c=P.cfg,serv=c.modelo==='servico';
+ IF={id:it?it.id:null,foto:it?safeImg(it.foto):null,ops:JSON.parse(JSON.stringify(it&&it.opcoes||[]))};
+ const cats=[...new Set(P.itens.map(i=>i.categoria))];
+ $('panel').innerHTML=`<div class="cvh"><button class="cvb" data-if="close" aria-label="Fechar">‹</button><div><h2 id="dName">${it?'Editar item':'Novo '+(serv?'serviço':'produto')}</h2><small>${esc(P.nome||'')}</small></div><button class="cvb" data-if="close" aria-label="Fechar">×</button></div>
+ <form class="cvwrap" id="ifF" novalidate>
+  <div class="f">Foto <span class="note" style="font-weight:500">(opcional, 1 foto)</span><div class="afotos" id="ifFoto"></div></div>
+  <label class="f" for="ifN">Nome<input id="ifN" maxlength="80" value="${esc(it?it.nome:'')}" placeholder="${serv?'Ex.: Pé e mão':c.modelo==='lanche'?'Ex.: Açaí no copo':'Ex.: Coca-Cola 2 L'}"></label>
+  <label class="f" for="ifC">Categoria <span class="note" style="font-weight:500">(agrupa os itens)</span><input id="ifC" maxlength="40" list="ifCl" value="${esc(it?it.categoria:(cats[0]||''))}" placeholder="${serv?'Ex.: Unhas':c.modelo==='lanche'?'Ex.: Açaís':'Ex.: Bebidas'}"><datalist id="ifCl">${cats.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>
+  <div class="two" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="f" for="ifP">Preço <span class="note" style="font-weight:500">(vazio = a combinar)</span><input id="ifP" inputmode="decimal" value="${it&&it.preco!=null?(+it.preco).toLocaleString('pt-BR',{minimumFractionDigits:2}):''}" placeholder="Ex.: 12,50"></label>
+  ${c.usa_estoque?`<label class="f" for="ifQ">Quantidade <span class="note" style="font-weight:500">(vazio = não controla)</span><input id="ifQ" type="number" inputmode="numeric" min="0" value="${it&&it.qtd!=null?it.qtd:''}" placeholder="Ex.: 12"></label>`:''}</div>
+  <label class="f" for="ifD">Descrição <span class="note" style="font-weight:500">(opcional)</span><textarea id="ifD" maxlength="300" style="min-height:60px" placeholder="${serv?'Ex.: esmaltação simples, dura uns 40 min':'Ex.: gelada, retornável'}">${esc(it&&it.descricao||'')}</textarea></label>
+  ${c.usa_opcoes?`<div class="f">Opções <span class="note" style="font-weight:500">Ex.: Tamanho (300 ml, 500 ml) e Adicionais (granola, leite ninho)</span><div id="ifOps" style="display:grid;gap:8px"></div><button type="button" class="btn gh" data-if="og+">+ Grupo de opções</button><small class="note">Dica: se o preço muda pelo tamanho, deixa o preço do item em 0 e põe o valor em cada tamanho.</small></div>`:''}
+  <div class="chk"><label><input type="checkbox" id="ifDisp" ${!it||it.disponivel?'checked':''}><span>Disponível</span></label><label><input type="checkbox" id="ifOc" ${it&&it.oculto?'checked':''}><span>Esconder do catálogo</span></label></div>
+  <p class="err" id="ifErr" role="alert"></p>
+  <button class="btn pri" type="submit">Salvar</button>
+  ${it?'<button class="btn gh" type="button" data-if="del" style="color:var(--red)">Apagar este item</button>':''}
+ </form>`;
+ $('sheet').hidden=false;$('panel').scrollTop=0;drawIfFoto();drawOps();
+ $('ifF').onsubmit=saveItem}
+function drawIfFoto(){$('ifFoto').innerHTML=IF.foto?`<span class="t" style="background-image:url('${IF.foto}')"><button type="button" data-if="rf" aria-label="Tirar foto">×</button></span>`:'<label aria-label="Adicionar foto">+<input type="file" id="ifFin" accept="image/*"></label>';
+ const fi=$('ifFin');if(fi)fi.onchange=async e=>{const f=e.target.files[0];if(!f)return;try{IF.foto=await shrink(f)}catch(_){toast('A foto não abriu')}drawIfFoto()}}
+function syncOps(){const box=$('ifOps');if(!box)return;box.querySelectorAll('[data-og]').forEach(el=>{const g=IF.ops[+el.dataset.og];if(!g)return;const k=el.dataset.k;
+ if(el.dataset.oo!=null){const o=g.o[+el.dataset.oo];if(o)o[k]=k==='p'?(pNum(el.value)||0):el.value}else g[k]=el.value})}
+function drawOps(){const box=$('ifOps');if(!box)return;
+ box.innerHTML=IF.ops.map((g,gi)=>`<div class="oge"><div class="r" style="grid-template-columns:minmax(0,1fr) 34px"><input data-og="${gi}" data-k="n" value="${esc(g.n||'')}" placeholder="Nome do grupo, ex.: Tamanho" aria-label="Nome do grupo"><button type="button" class="x" data-if="og-" data-g="${gi}" aria-label="Apagar grupo">×</button></div>
+  <select data-og="${gi}" data-k="t" aria-label="Como escolhe">${Object.entries(ogTipo).map(([k,t])=>`<option value="${k}" ${g.t===k?'selected':''}>${t}</option>`).join('')}</select>
+  ${(g.o||[]).map((o,oi)=>`<div class="r"><input data-og="${gi}" data-oo="${oi}" data-k="n" value="${esc(o.n||'')}" placeholder="Ex.: 500 ml" aria-label="Opção"><input data-og="${gi}" data-oo="${oi}" data-k="p" inputmode="decimal" value="${+o.p?(+o.p).toLocaleString('pt-BR',{minimumFractionDigits:2}):''}" placeholder="+ R$ 0" aria-label="Preço a mais"><button type="button" class="x" data-if="o-" data-g="${gi}" data-o="${oi}" aria-label="Apagar opção">×</button></div>`).join('')}
+  <button type="button" class="mini" data-if="o+" data-g="${gi}">+ Opção</button></div>`).join('');
+ box.oninput=syncOps;box.onchange=syncOps}
+async function saveItem(e){e.preventDefault();syncOps();const v=id=>($(id)||{value:''}).value.trim(),er=t=>{$('ifErr').textContent=t};
+ const nome=v('ifN'),preco=pNum(v('ifP'));let qtd=null;
+ if(!nome)return er('Coloca o nome.');if(Number.isNaN(preco)||preco>=100000)return er('Confere o preço. Ex.: 12,50');
+ if($('ifQ')&&v('ifQ')!==''){qtd=parseInt(v('ifQ'),10);if(!(qtd>=0))return er('Confere a quantidade.')}
+ const ops=IF.ops.map(g=>({n:(g.n||'').trim()||'Opções',t:ogTipo[g.t]?g.t:'um',o:(g.o||[]).filter(o=>(o.n||'').trim()).map(o=>({n:o.n.trim().slice(0,40),p:+o.p||0}))})).filter(g=>g.o.length);
+ let foto=IF.foto;try{if(foto&&foto.startsWith('data:')){toast('Enviando a foto...');const bl=await (await fetch(foto)).blob();if(bl.size>1e6)throw 0;foto=await upFoto(bl)}}catch(_){return er('Não deu pra enviar a foto. Tenta outra ou tenta de novo.')}
+ const d={id:IF.id,nome,categoria:v('ifC')||'Produtos',preco,descricao:v('ifD'),foto,qtd,opcoes:ops,disponivel:$('ifDisp').checked,oculto:$('ifOc').checked};
+ try{const id=await pRpc('cat_item',{d});d.id=id;const old=P.itens.find(i=>i.id===id);if(old)Object.assign(old,d);else P.itens.push(d);toast(IF.id?'Item atualizado':'Item adicionado');closeD();renderPainel()}catch(_){er('Não deu pra salvar. Tenta de novo.')}}
+$('panel').addEventListener('click',async e=>{const b=e.target.closest('[data-if]');if(!b||!IF)return;const a=b.dataset.if;
+ if(a==='close'){closeD();return}
+ if(a==='rf'){IF.foto=null;drawIfFoto();return}
+ if(a==='og+'){syncOps();IF.ops.push({n:'',t:IF.ops.length?'varios':'um',o:[{n:'',p:0}]});drawOps();return}
+ if(a==='og-'){syncOps();IF.ops.splice(+b.dataset.g,1);drawOps();return}
+ if(a==='o+'){syncOps();IF.ops[+b.dataset.g].o.push({n:'',p:0});drawOps();return}
+ if(a==='o-'){syncOps();IF.ops[+b.dataset.g].o.splice(+b.dataset.o,1);drawOps();return}
+ if(a==='del'){if(!sure(b))return;try{await pRpc('cat_item_apagar',{iid:IF.id});P.itens=P.itens.filter(i=>i.id!==IF.id);toast('Item apagado');closeD();renderPainel()}catch(_){toast('Não deu. Tenta de novo.')}return}
+});
+
+/* ---------- ORGANIZADOR: ligar catálogo e mandar o link ---------- */
+async function openCatAdm(id){const x=SAMPLE.find(s=>s.id===id);if(!x)return;let r;
+ try{r=await admRpc('admin_catalogo',{senha:ADM,vid:id,acao:'ver'})}catch(_){toast('Não deu. Confere a senha ou a conexão.');return}
+ const pl=location.origin+'/#p='+id+'.'+r.token,cl=location.origin+'/#c='+id;
+ $('panel').innerHTML=`<div class="cvh"><span></span><div><h2 id="dName">📒 Catálogo</h2><small>${esc(x.n)}</small></div><button class="cvb" data-ca="close" aria-label="Fechar">×</button></div><div class="cvwrap">
+ ${r.ativo?`<p class="ok" style="margin:0">✅ Catálogo ligado · ${r.itens} ${r.itens===1?'item':'itens'}</p>
+  <div class="f">Link do PAINEL (só pro comerciante)<div class="lnk">${esc(pl)}</div></div>
+  <button class="btn pri" data-ca="open">Abrir o painel agora (montar pra ele)</button>
+  ${x.tel?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/55${esc(x.tel.replace(/\D/g,''))}?text=${encodeURIComponent(`Oi! Teu catálogo no Guia Viver Coometal está pronto 📒\n\nPra mexer nos teus produtos, preços e estoque, abre este link (ele é só teu, não passa pra ninguém):\n${pl}\n\nPra divulgar pros clientes (grupo, status), usa este:\n${cl}`)}">${WA}Mandar os links pro comerciante</a>`:'<p class="note">Este vizinho está sem WhatsApp no guia.</p>'}
+  <button class="btn gh" data-ca="copy" data-u="${esc(pl)}">Copiar link do painel</button>
+  <button class="btn gh" data-ca="copy" data-u="${esc(cl)}">Copiar link do catálogo (pra divulgar)</button>
+  <button class="btn gh" data-ca="poster">🖨️ Cartaz com QR Code</button>
+  <button class="btn gh" data-ca="novo_codigo">Trocar o link do painel <small style="font-weight:500">(o antigo para)</small></button>
+  <button class="btn gh" data-ca="desligar" style="color:var(--red)">Desligar catálogo</button>`
+ :`<p class="note" style="margin:0">${r.existe?'O catálogo está <b>desligado</b>. Ao ligar de novo, os itens antigos voltam.':'Este comércio ainda não tem catálogo.'} Liga só depois que o pagamento (${CAT_PRECO}) for feito.</p>
+  <button class="btn pri" data-ca="ligar">Ligar catálogo</button>`}
+ </div>`;
+ $('sheet').hidden=false;$('panel').dataset.ca=id}
+$('panel').addEventListener('click',async e=>{const b=e.target.closest('[data-ca]');if(!b)return;const a=b.dataset.ca,id=+$('panel').dataset.ca;
+ if(a==='close'){closeD();return}
+ if(a==='poster'){openPoster(id,(SAMPLE.find(s=>s.id===id)||{}).n||'');return}
+ if(a==='copy'){try{await navigator.clipboard.writeText(b.dataset.u);toast('Link copiado')}catch(_){prompt('Copia o link:',b.dataset.u)}return}
+ if(a==='open'){const u=$('panel').querySelector('.lnk').textContent;closeD();location.hash=u.split('#')[1];return}
+ if((a==='novo_codigo'||a==='desligar')&&!sure(b))return;
+ try{await admRpc('admin_catalogo',{senha:ADM,vid:id,acao:a});toast(a==='ligar'?'Catálogo ligado':a==='desligar'?'Catálogo desligado':'Link trocado');await loadAll();renderAdm();openCatAdm(id)}catch(_){toast('Não deu. Tenta de novo.')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-catadm]');if(b){e.stopPropagation();openCatAdm(+b.dataset.catadm)}},true);
+
+/* ---------- links: #c=ID (catálogo) e #p=ID.CODIGO (painel) ---------- */
+function catRoute(){const h=location.hash;let m;
+ if((m=h.match(/^#p=(\d+)\.([0-9a-f-]{36})$/i))){lsSet('gvc-painel',{vid:+m[1],tk:m[2]});history.replaceState(null,'',location.pathname+location.search);$('myCatBtn').hidden=false;closeD();tab('painel');loadPainel();return}
+ if((m=h.match(/^#c=(\d+)$/))){history.replaceState(null,'',location.pathname+location.search);if(CATV[+m[1]])openCatalog(+m[1]);else toast('Catálogo não encontrado');return}}
+let catRouted=false;
+function catAfterLoad(){if(!catRouted){catRouted=true;catRoute()}if(!$('painel').hidden&&P)renderPainel()}
+window.addEventListener('hashchange',()=>{if(loaded)catRoute()});
+$('myCatBtn').hidden=!myPainel();
+$('myCatBtn').onclick=()=>{tab('painel');loadPainel()};
+if(loaded)catAfterLoad();
+
+
+/* ===== EXTRAS: cartaz com QR Code e letra grande ===== */
+const loadQR=()=>window.qrcode?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='qr.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+let PO=null;
+async function openPoster(vid,nome){const u=location.origin+'/#c='+vid;
+ try{await loadQR()}catch(_){toast('Não deu pra gerar o QR Code. Tenta de novo.');return}
+ const q=qrcode(0,'M');q.addData(u);q.make();PO={q,nome,u};
+ $('panel').innerHTML=`<div class="cvh"><button class="cvb" data-po="close" aria-label="Voltar">‹</button><div><h2 id="dName">Cartaz com QR Code</h2><small>Imprime ou baixa e cola no balcão, no portão ou no grupo</small></div><button class="cvb" data-po="close" aria-label="Fechar">×</button></div>
+ <div class="cvwrap"><div id="poster" class="poster"><small>📒 Catálogo digital</small><h2>${esc(nome)}</h2><p>Aponta a câmera do celular aqui e faz teu pedido</p><div class="qr">${q.createSvgTag({cellSize:6,margin:2,scalable:true})}</div><b>Guia Viver Coometal</b><span>${esc(u.replace(/^https?:\/\//,''))}</span></div>
+ <button class="btn pri" data-po="print">🖨️ Imprimir</button><button class="btn gh" data-po="png">⬇️ Baixar imagem (pra mandar no WhatsApp)</button></div>`;
+ $('sheet').hidden=false;$('panel').scrollTop=0}
+function posterPng(){const {q,nome,u}=PO,W=1080,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const pri=getComputedStyle(document.documentElement).getPropertyValue('--pri').trim()||'#0f7a5f';
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle=pri;g.fillRect(0,0,W,250);g.fillRect(0,H-150,W,150);
+ g.textAlign='center';g.fillStyle='#fff';g.font='800 46px system-ui,sans-serif';g.fillText('📒 CATÁLOGO DIGITAL',W/2,100);
+ let fs=78;g.font=`800 ${fs}px system-ui,sans-serif`;while(g.measureText(nome).width>W-100&&fs>40){fs-=4;g.font=`800 ${fs}px system-ui,sans-serif`}g.fillText(nome,W/2,195);
+ g.fillStyle='#14201d';g.font='600 44px system-ui,sans-serif';g.fillText('Aponta a câmera do celular',W/2,340);g.fillText('e faz teu pedido',W/2,395);
+ const n=q.getModuleCount(),S=780,cs=Math.floor(S/(n+4)),Q=cs*(n+4),x0=(W-Q)/2,y0=450;g.fillStyle='#000';
+ for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect(x0+(k+2)*cs,y0+(r+2)*cs,cs,cs);
+ g.font='500 32px system-ui,sans-serif';g.fillStyle='#55625e';g.fillText(u.replace(/^https?:\/\//,''),W/2,y0+Q+60);
+ g.fillStyle='#fff';g.font='800 48px system-ui,sans-serif';g.fillText('Guia Viver Coometal',W/2,H-60);
+ const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='cartaz-catalogo.png';document.body.appendChild(a);a.click();a.remove();toast('Imagem baixada')}
+$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-po]');if(!b||!PO)return;const a=b.dataset.po;
+ if(a==='close'){closeD();return}
+ if(a==='print'){document.body.classList.add('printing');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('printing'),800)},50);return}
+ if(a==='png'){posterPng();return}});
+/* letra grande */
+const bigSet=v=>{document.body.classList.toggle('big',v);$('bigBtn').textContent=v?'🔠 Letra normal':'🔠 Letra grande';$('bigBtn').setAttribute('aria-pressed',v);try{localStorage.setItem('gvc-big',v?'1':'')}catch(_){}};
+bigSet((()=>{try{return localStorage.getItem('gvc-big')==='1'}catch(_){return false}})());
+$('bigBtn').onclick=()=>{bigSet(!document.body.classList.contains('big'));toast(document.body.classList.contains('big')?'Letra grande ligada':'Letra normal')};
+
 }
 </script>
+
 </body>
 </html>

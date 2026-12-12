@@ -156,9 +156,9 @@ values ('fotos', 'fotos', true, 1048576, array['image/jpeg'])
 on conflict (id) do nothing;
 create policy "fotos envio" on storage.objects for insert to anon, authenticated with check (bucket_id = 'fotos');
 
--- Primeiro vizinho: o Gabriel
+-- Primeiro vizinho (exemplo)
 insert into public.vizinhos(nome,cat,descricao,rua,kw,whatsapp,dias,abre,fecha,verificado,destaque)
-select 'Gabriel · internet e sites','tec','Wi-Fi que não pega, roteador, repetidor, câmera e computador. Também faço site, cardápio digital e artes pra quem vende.','Rua G, casa 306','internet wifi wi-fi roteador tecnico computador pc celular site arte cardapio camera','51996694625','{1,2,3,4,5,6}',18,22,true,true
+select 'Internet e sites','tec','Wi-Fi que não pega, roteador, repetidor, câmera e computador. Também faço site, cardápio digital e artes pra quem vende.','Rua G','internet wifi wi-fi roteador tecnico computador pc celular site arte cardapio camera','51900000000','{1,2,3,4,5,6}',18,22,true,true
 where not exists (select 1 from public.vizinhos);
 
 -- Telefones de emergência

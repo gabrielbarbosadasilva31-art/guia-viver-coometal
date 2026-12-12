@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" alt="Logo do Guia Viver Coometal" width="120"></p>
+
 # 🏘️ Guia Viver Coometal
 
 **Guia de serviços, classificados ("Desapega") e mapa interativo para um condomínio de casas com 446 moradias em Viamão/RS.**
@@ -20,7 +22,12 @@ Projeto real, em uso, feito para resolver um problema do dia a dia: no grupo de 
 | **Mapa** desenhado a partir da planta oficial, com as **446 casas numeradas** | Avisos do condomínio na tela inicial |
 | Digitar o número da casa e o app descobre a rua e posiciona o ícone | Telefones e links úteis (portaria, boleto, regimento) |
 | Contato direto pelo **WhatsApp** com mensagem pronta | Selo de **"Vizinho verificado"** |
-| Favoritos, busca tolerante ("mecânico" acha "mecânica") | |
+| Favoritos, busca tolerante ("mecânico" acha "mecânica") | Ligar ou desligar o **catálogo digital** de cada comércio |
+| **Fotos dos comércios** (até 3 no cadastro grátis, até 8 no destaque) | Trocar o link secreto do painel de um catálogo |
+| **Catálogo digital** (opcional, R$ 30 valor único): produtos com foto e preço, carrinho e pedido pronto no WhatsApp | |
+| Comerciante edita o próprio catálogo por um **link secreto**: itens, preços, estoque, tamanhos e adicionais | |
+| **QR code** para divulgar o guia e cada catálogo | |
+| Dá pra **adicionar à tela inicial** do celular, como um app (PWA) | |
 
 ## 🛠️ Tecnologias
 
@@ -29,6 +36,8 @@ Projeto real, em uso, feito para resolver um problema do dia a dia: no grupo de 
 - **Back-end:** [Supabase](https://supabase.com), com PostgreSQL, API REST, Storage para as fotos e funções em PL/pgSQL.
 - **Hospedagem:** Cloudflare Pages (site estático), com cabeçalhos de segurança via `_headers`.
 - **Fotos:** redimensionadas no próprio celular (canvas → JPEG) antes do envio, para economizar dados e armazenamento.
+- **PWA:** `manifest.webmanifest`, ícones e *service worker* (`sw.js`) para instalar o guia na tela inicial.
+- **QR code:** gerado no próprio navegador (`qr.js`), sem depender de serviço externo.
 
 ## 🧱 Arquitetura
 
@@ -44,6 +53,7 @@ flowchart LR
 - O site **nunca grava direto nas tabelas**. Toda escrita passa por funções `SECURITY DEFINER`, que validam os dados.
 - A leitura pública usa uma *view* que esconde campos sensíveis (como o código secreto de cada anúncio).
 - Quem posta um anúncio recebe um **token** que fica só no celular dele. Sem ele, ninguém marca o anúncio como vendido.
+- Cada catálogo tem um **código secreto** (UUID) no link do painel do comerciante: quem tem o link edita só aquele catálogo, e o organizador pode trocar o código se o link vazar.
 
 ## 🔒 Segurança
 
@@ -56,6 +66,7 @@ Antes do lançamento fiz uma revisão tentando atacar o próprio sistema. Corrig
 | **Spam** de anúncios por script | Limite por IP (hash), por WhatsApp e global, checado dentro da função |
 | Encher o armazenamento | Política no Storage com limite de uploads por hora e só JPEG de até 1 MB |
 | **Força bruta** na senha do organizador | Senha com hash bcrypt (`pgcrypto`) e bloqueio de 15 min após 8 erros |
+| Edição de catálogo alheio | Toda alteração exige o código secreto do catálogo, conferido dentro da função no banco |
 | Escrita direta nas tabelas | RLS ativo em todas as tabelas, sem políticas de escrita para usuários anônimos |
 | *Clickjacking* e carregamento de terceiros | `Content-Security-Policy`, `X-Frame-Options: DENY`, `nosniff` |
 
@@ -64,17 +75,24 @@ Antes do lançamento fiz uma revisão tentando atacar o próprio sistema. Corrig
 ## 📁 Estrutura
 
 ```
-site/            -> versão oficial (index.html + _headers), ligada ao banco
+site/            -> versão oficial, ligada ao banco
+  index.html       app completo (HTML + CSS + JS)
+  _headers         cabeçalhos de segurança (Cloudflare Pages)
+  manifest.webmanifest, sw.js, icon-*.png  -> instalação como app (PWA)
+  qr.js            gerador de QR code
 demo/            -> versão de demonstração, com dados de exemplo salvos no navegador
 database/
   schema.sql     -> tabelas, view, funções e políticas
-  seguranca.sql  -> reforços de segurança (rodar depois do schema)
-docs/            -> capturas de tela
+  seguranca.sql  -> reforços de segurança
+  fotos.sql      -> fotos dos comércios (até 3 ou 8)
+  catalogo.sql   -> catálogo digital: tabelas, funções e regras
+docs/            -> logo e capturas de tela
 ```
 
 ## 🚀 Como rodar
 
-1. Crie um projeto no Supabase e rode `database/schema.sql` e depois `database/seguranca.sql` no SQL Editor.
+1. Crie um projeto no Supabase e rode no SQL Editor, nesta ordem: `database/schema.sql`, `seguranca.sql`, `fotos.sql` e `catalogo.sql`.
+   (Os arquivos validam as fotos pelo endereço do Storage do projeto original: troque `baywxuhjfgblsfyoctwc` pelo ID do seu projeto.)
 2. Em `site/index.html`, troque `SB_URL` e `SB_KEY` pelo endereço e pela chave pública do seu projeto.
 3. Publique a pasta `site/` em qualquer hospedagem estática (Cloudflare Pages, Netlify, GitHub Pages).
 4. Abra o site, vá em **Anunciar serviço › Área do organizador** e crie a senha no primeiro acesso.
@@ -93,6 +111,7 @@ A pasta `demo/` funciona sozinha: é só abrir o `index.html` no navegador.
 - Modelar um banco relacional com regras de acesso (RLS) e lógica no servidor.
 - Pensar em segurança desde o início: validação dos dois lados, limites de uso e testes de ataque.
 - Publicar e manter um sistema em produção com custo zero.
+- Evoluir o produto a partir do retorno da administração do condomínio, com um recurso pago (catálogo digital) sem quebrar o que já funcionava.
 
 ---
 
